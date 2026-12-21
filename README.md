@@ -3,8 +3,8 @@
 Lowest online price per round for 11 ammunition types, grouped by match and range grade, with links to each store.
 
 - `site/` is the website. It has no build step.
-- `tools/update.py` reads the store pages and rewrites `site/data/board.json`.
-- `.github/workflows/update.yml` runs it nightly around 12:00am Central, saves the prices and publishes the site to GitHub Pages. To update right away, open the Actions tab, choose the workflow and press "Run workflow".
+- `site/data/board.json` holds the prices. A nightly update outside this repository reads the store pages around 12:00am Central and saves them here with `tools/save_prices.py`.
+- `.github/workflows/publish.yml` publishes `site/` to GitHub Pages after every change.
 
 If too few stores can be read, or a price looks wrong, the previous prices stay up and the page says so. Stores that refuse automated visits are left alone.
 

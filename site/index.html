@@ -315,7 +315,7 @@ dash.draw('lineup',el=>{
   b.onclick=()=>{open.add(k);dash.draw('groups');document.getElementById('t'+i)?.closest('.r')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b})))});
 // update status
 dash.draw('when',el=>{const t=v=>new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
- el.textContent=S?(S.problem?S.problem+' Showing prices from ':'Prices updated ')+t(S.updated)+'. Checked nightly around 12:00am Central.':status==='error'?'The prices could not be loaded. Check your connection and reload.':'Loading prices…'});
+ el.textContent=S?(S.problem?S.problem+' Showing prices from ':'Prices updated ')+t(S.updated)+'. '+(Date.now()-Date.parse(S.updated)>1728e5?'These prices are more than two days old, so check the store page.':'Checked nightly around 12:00am Central.'):status==='error'?'The prices could not be loaded. Check your connection and reload.':'Loading prices…'});
 // watchlist
 dash.draw('targets',el=>{
  const T=dash.data('targets');if(T.status!=='ok'){el.replaceChildren(E('p','mut',T.status==='error'?'Your targets could not be loaded.':'—'));return}
