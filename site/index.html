@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ammo Price Board</title>
+<meta name="description" content="Lowest online price per round for 11 ammunition types, updated nightly from store pages.">
+<meta name="theme-color" content="#4a4f2c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
+<style>:root{color-scheme:light dark;--color-fg:#1b1c14;--color-fg-muted:#5d6050;--color-bg:#fff;--color-panel:#f4f4ee;--color-border-line:#d9dacb;--color-ok:#2c6e2f;--color-bad:#b3261e;--cds-radius:4px;--cds-surface-popover:#fff;--cds-border:#c5c7b2;--cds-shadow-popover:0 4px 16px #0003;--cds-chart-grid:#e4e5d9;--font-anthropic-sans:Roboto,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--color-fg:#efeee2;--color-fg-muted:#b0b19f;--color-bg:#1c1d17;--color-panel:#292b20;--color-border-line:#43462f;--color-ok:#8bd18d;--color-bad:#ff9a8f;--cds-surface-popover:#292b20;--cds-border:#5a5e42;--cds-chart-grid:#33362a}}
+*{box-sizing:border-box}html{scroll-padding-top:60px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--color-bg);-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}select{color:var(--color-fg);padding:0 8px}</style>
+<style>
+/* Saira Stencil One, SIL Open Font License 1.1 */
+@font-face{font-family:"Ammo Stencil";src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+#dash-root{--dash-gutter:0}
+.ap{font-family:var(--font-anthropic-sans);color:var(--color-fg);--od:#4a4f2c;--odd:#34381e;--yel:#f3c433;--paper:#f6f3e4;--sten:"Ammo Stencil","Arial Narrow",Impact,sans-serif;--tint:color-mix(in srgb,#8d9461 14%,var(--color-bg));--line:color-mix(in srgb,#8d9461 45%,var(--color-bg));overflow-x:clip}
+.ap h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;font-weight:600}
+.ap h2{font-size:20px;margin:36px 0 4px;font-weight:600}
+.ap p{margin:0 0 10px;max-width:70ch;line-height:1.5}
+.ap .mut{color:var(--color-fg-muted);font-size:14px}
+.ap .rows{min-height:520px;position:relative}
+.ap .r{cursor:pointer;display:grid;grid-template-columns:172px minmax(0,1fr) 220px;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--color-border-line)}
+.ap .r>*{min-width:0}
+.ap .nm{font-weight:600}
+.ap .st{position:relative;height:28px;margin:0 8px}
+.ap .st::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:1px solid var(--color-border-line)}
+.ap .d{position:absolute;top:2px;width:24px;height:24px;margin-left:-12px;padding:0;border:0;background:none;cursor:pointer}
+.ap .d::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--color-bg)}
+.ap .d.lo{z-index:2}.ap .d.lo::before{inset:4px}
+.ap .d:focus-visible{outline:2px solid var(--color-fg);border-radius:50%}
+.ap .best b{font-size:22px;font-variant-numeric:tabular-nums}
+.ap .best a{display:block;font-size:14px;overflow-wrap:anywhere}
+.ap a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ap .ax{cursor:default;border:0;font-size:13px;color:var(--color-fg-muted)}
+.ap .ax .st::before{display:none}.ap .ax span span{position:absolute;transform:translateX(-50%)}
+.ap .tip{position:absolute;z-index:5;pointer-events:none;width:210px;padding:8px 10px;font-size:13px;line-height:1.4;background:var(--cds-surface-popover);border:1px solid var(--cds-border);border-radius:var(--cds-radius);box-shadow:var(--cds-shadow-popover)}
+.ap .ctl{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.ap .ctl select{min-height:44px;font-size:16px}
+.ap .scroll{overflow-x:auto}
+.ap table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.ap th,.ap td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.ap th{color:var(--color-fg-muted);font-weight:500}
+.ap .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap .nw{white-space:nowrap}
+.ap .tg{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ap .tg::before{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-left:3px}
+.ap .tg[aria-expanded=true]::before{transform:rotate(45deg)}
+.ap .tg small{display:block;font-weight:400;font-size:13px;color:var(--color-fg-muted)}
+.ap .tg:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.ap .r:hover .tg b{text-decoration:underline;text-underline-offset:3px}
+.ap .pan{padding:4px 0 20px 20px;border-bottom:1px solid var(--color-border-line)}
+.ap .pan h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;margin:16px 0 2px}
+.ap .pan h3 span{font-weight:400;font-size:14px;color:var(--color-fg-muted)}
+.ap .key{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ap .key.sq,.ap .d.sq::before{border-radius:2px}
+.ap .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 8px}.ap .lg span{display:inline-flex;align-items:center;gap:7px}
+.ap .btn{min-height:44px;padding:0 16px;font:inherit;font-size:16px;color:inherit;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);cursor:pointer}
+@media(max-width:640px){.ap .r{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px 12px}.ap .pan{padding-left:0}.ap .r .st{grid-column:1/-1;grid-row:2}.ap .ax .nm,.ap .ax .best{display:none}}
+.ap .bar{position:sticky;top:0;z-index:8;background:var(--color-bg);display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--color-border-line);margin:14px 0 18px}
+.ap .tab{flex:none;min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--color-fg-muted);font:inherit;font-size:16px;cursor:pointer}
+.ap .tab[aria-selected=true]{color:var(--color-fg);font-weight:600;border-color:currentColor}
+.ap .tab:focus-visible,.ap .btn:focus-visible,.ap .star:focus-visible,.ap .in:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}
+.ap .in{min-height:44px;font:inherit;font-size:16px;padding:0 12px;color:inherit;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);max-width:100%}
+.ap #q{flex:1 1 220px}.ap .num{width:120px}
+.ap .fld{display:grid;gap:4px;font-size:14px;color:var(--color-fg-muted)}.ap .fld>*{color:var(--color-fg)}
+.ap .ctl{align-items:end}
+.ap .star{width:44px;height:36px;margin:-7px 0 -7px -12px;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}
+.ap .met{color:var(--color-ok);font-weight:600}
+.ap .err{color:var(--color-bad);font-weight:600}
+.ap section h2:first-child{margin-top:8px}
+.ap table.sm{min-width:760px}
+@media(max-width:480px){.ap .tab{padding:0 10px;font-size:15px}}
+.ap .hist{position:relative;min-height:280px}.ap .hist svg{display:block;width:100%;height:280px;overflow:visible}
+.ap .hist text{font-size:13px;fill:var(--color-fg-muted)}
+.ap .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.ap .hero{background:var(--od);color:var(--paper);padding:26px 0 18px}
+.ap .hero h1{font-family:var(--sten);font-weight:400;font-size:clamp(34px,6.4vw,60px);line-height:1;color:var(--yel);margin:0 0 12px;text-transform:uppercase}
+.ap .hero p{margin:0 0 6px}.ap .hero .mut{color:#dcdac2;max-width:88ch}
+.ap .bar{background:var(--odd);border:0;margin:0;padding:0;display:block}
+.ap .bar .w{display:flex;gap:4px;overflow-x:auto}
+.ap .tab{color:#e4e2cc;border:0;font-weight:600}
+.ap .tab:hover{color:var(--yel)}
+.ap .tab[aria-selected=true]{background:var(--yel);color:#23260f}
+.ap .bar .tab:focus-visible{outline-color:#fff}
+.ap .err{padding:12px 0 0}
+.ap .shelf{background:var(--od);color:var(--paper);overflow-x:auto}
+.ap .shelf .w{padding-top:18px;padding-bottom:16px}
+.ap .shelf p{max-width:none;margin:0 0 6px;font-size:14px;color:#dcdac2}
+.ap .line{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));min-height:266px;position:relative}
+.ap .rd{display:grid;grid-template-rows:200px auto auto;align-content:start;justify-items:center;gap:2px;padding:0 0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px;min-width:0}
+.ap .rd svg{display:block;align-self:end;width:100%;height:200px;border-bottom:6px solid var(--odd)}
+.ap .rd b{font-size:22px;font-weight:700;color:var(--yel);font-variant-numeric:tabular-nums;margin-top:8px}
+.ap .rd span{font-size:13px;white-space:nowrap}
+.ap .rd:hover{background:var(--odd)}.ap .rd:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.ap .rd .up{transition:transform .15s}.ap .rd:hover .up{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){.ap .rd .up{transition:none}}
+@media(max-width:860px){.ap .line{grid-template-columns:repeat(11,84px);width:max-content}}
+.ap h2{font-family:var(--sten);font-weight:400;font-size:26px;line-height:1.15;margin:34px 0 8px}
+.ap .view>.w{padding-bottom:36px}.ap .view>.w>h2:first-child{margin-top:28px}
+.ap .ctl{background:var(--tint);padding:14px;border-radius:6px;margin:20px 0 4px}
+.ap .in,.ap .ctl select{background-color:var(--color-bg);border:1px solid var(--line);border-radius:4px}
+.ap .btn{background:var(--od);border-color:var(--od);color:var(--paper);border-radius:4px;font-weight:600}
+.ap .btn:hover{background:var(--odd)}
+.ap #tSave{background:var(--yel);border-color:var(--yel);color:#23260f}
+.ap td .btn{min-height:36px;margin:-5px 0;font-size:14px;background:none;color:inherit;border-color:var(--line)}
+.ap .r,.ap .pan,.ap th,.ap td{border-color:var(--line)}
+.ap .r{padding:10px;border-radius:0}
+.ap .r:not(.ax):hover{background:var(--tint)}
+.ap .r .tg b{font-family:var(--sten);font-weight:400;font-size:21px;line-height:1.1}
+.ap .r:hover .tg b{text-decoration:none}
+.ap .best b{font-size:26px}
+.ap .st::before{border-top:3px solid var(--line);top:12.5px}
+.ap .pan{background:var(--tint);padding:4px 16px 20px}
+.ap .pan .d::before{box-shadow:none}
+.ap th{font-size:13px}.ap thead th{border-bottom:2px solid var(--od)}
+.ap tbody tr:hover{background:color-mix(in srgb,var(--yel) 16%,transparent)}
+.ap .pan tbody tr:first-child .n:nth-child(3){font-weight:700}
+.ap .star{font-size:22px}.ap .star[aria-pressed=true]{color:#b07a00}
+.ap .notes{background:var(--od);color:var(--paper)}
+.ap .notes .w{padding-top:30px;padding-bottom:34px}.ap .notes h2{margin:0 0 14px;color:var(--yel)}
+.ap .notes .cols{columns:2 360px;column-gap:48px}.ap .notes p{break-inside:avoid;margin:0 0 14px}.ap .notes .mut{color:#dcdac2}
+@media(max-width:640px){.ap .r{padding:10px 0}.ap .pan{margin:0 -16px;padding:4px 16px 18px}}
+@media print{.ap .hero,.ap .shelf,.ap .notes,.ap .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
+.ap .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.ap .status p{margin:0;flex:1 1 200px;font-size:14px;color:#e8e6d0}
+.ap .status .btn{background:var(--yel);border-color:var(--yel);color:#23260f}.ap .status .btn:disabled{opacity:.6}
+@media(max-width:860px){.ap .line{grid-template-columns:repeat(11,98px)}}
+@media(max-width:640px){.ap .hero{padding:18px 0 14px}.ap .hero h1{font-size:34px;margin-bottom:8px}}
+</style>
+<script src="d3.min.js"></script></head><body>
+<div class="ap">
+<div class="hero"><div class="w"><h1 id="top">Ammo Price Board</h1>
+<p>Lowest price per round at <span data-draw="nstores"></span> stores, before shipping and tax.</p>
+<div class="status"><p id="when" role="status" data-draw="when"></p></div></div></div>
+<div class="bar"><div class="w" role="tablist" aria-label="Views">
+<button class="tab" type="button" role="tab" id="tab-prices" data-view="prices" aria-selected="true">Prices</button>
+<button class="tab" type="button" role="tab" id="tab-watchlist" data-view="watchlist" aria-selected="false">Watchlist</button>
+<button class="tab" type="button" role="tab" id="tab-calculator" data-view="calculator" aria-selected="false">Calculator</button>
+<button class="tab" type="button" role="tab" id="tab-history" data-view="history" aria-selected="false">History</button>
+</div></div>
+<div class="w"><p id="unsaved" class="err" role="alert" hidden>That wasn't saved. Try again.</p></div>
+
+<section id="prices" class="view">
+<div class="shelf"><div class="w"><p>Cartridges are drawn to scale with each other; tap one to see its listings.</p>
+<div id="lineup" class="line" data-draw="lineup" data-source="offers"></div></div></div>
+<div class="w">
+<div class="ctl">
+<input id="q" class="in" type="search" placeholder="Search brand, store or load" aria-label="Search listings">
+<select id="fBrand" class="dash-select" data-draw="brands" data-source="offers" aria-label="Brand"></select>
+<select id="fLive" class="dash-select" aria-label="Price check"><option value="live">Live prices only</option><option value="">Include unchecked prices</option></select>
+<button id="openAll" class="btn" type="button">Expand all</button>
+<button id="closeAll" class="btn" type="button">Collapse all</button>
+</div>
+
+<h2 id="compare">Price per round by ammunition</h2>
+<div class="lg" data-draw="legend"></div>
+<div id="chart" class="rows" data-draw="groups" data-source="offers"></div>
+
+</div>
+<div class="notes"><div class="w"><h2 id="about">How listings are sorted</h2>
+<div class="cols">
+<p>Prices are read from the store pages once a night, around 12:00am Central. They can change during the day, so check the store page before you order.</p>
+<p><strong>Match grade</strong> means the store calls it match or Gold Medal ammunition, or it uses the boat-tail hollow-point or open-tip match bullets made for target shooting. A few of these, such as some Prvi Partizan loads, are not sold under a "match" name.</p>
+<p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads.</p>
+<p>Soft-point and other hunting or defense loads are left out. For .30-06 that is most of what stores carry. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
+<p>"7.62mm" can mean two rounds that are not interchangeable, so both are here: 7.62x39 (AK-type rifles) and 7.62x51 NATO.</p>
+<p>Stores sell Rio SKU RDL288 as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply to it. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</p>
+<p class="mut">Some stores refuse automated visits or could not be reached. "Include unchecked prices" adds their older prices: either from the last successful update, as the note says, or from search-engine copies that are weeks to months old. Tactical Surplus USA and Bulk Munitions, both unchecked, have mixed buyer reviews. Some states restrict online ammunition sales, and some stores won't ship to certain states.</p>
+</div></div></div>
+</section>
+
+<section id="watchlist" class="view" hidden>
+<div class="w">
+<h2 id="targets">Target prices</h2>
+<p>Set the most you want to pay per round. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
+<form id="tForm" class="ctl">
+<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Grade<select id="tGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
+<label class="fld">Price per round, $<input id="tPrice" class="in num" type="number" inputmode="decimal" min="0.01" max="20" step="0.001" required></label>
+<button id="tSave" class="btn" type="submit">Save target</button>
+</form>
+<div data-draw="targets"></div>
+<h2 id="savedlist">Saved listings</h2>
+<div data-draw="saved"></div>
+</div>
+</section>
+
+<section id="calculator" class="view" hidden>
+<div class="w">
+<h2 id="calc">What will it cost?</h2>
+<p>Enter how many rounds you need. The list ranks in-stock listings by the total you would pay, buying whole packs.</p>
+<div class="ctl">
+<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Grade<select id="cGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
+<label class="fld">Rounds needed<input id="cRounds" class="in num" type="number" inputmode="numeric" min="1" max="100000" step="1" value="1000"></label>
+<label class="fld">Shipping per order, $<input id="cShip" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="0"></label>
+<label class="fld">Sales tax, %<input id="cTax" class="in num" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="0"></label>
+</div>
+<div data-draw="calc"></div>
+<p class="mut">Stores charge different shipping, and some ship free above a set amount, so enter what the store quotes you. Tax is applied to the ammunition, not the shipping. Quantity discounts are not included. A low stock count may not cover your order.</p>
+</div>
+</section>
+
+<section id="history" class="view" hidden>
+<div class="w">
+<h2 id="hist">Lowest price per round over time</h2>
+<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label></div>
+<div class="lg" data-draw="hlegend"></div>
+<div id="hchart" class="hist" data-draw="hchart" data-source="trend"></div>
+<h2 id="changes">Change since the previous update</h2>
+<div data-draw="changes"></div>
+</div>
+</section>
+</div>
+<script type="module">
+// Prices come from data/board.json. Saved listings and targets stay in this browser.
+const D={},C={},F={},mineOf=k=>{try{return JSON.parse(localStorage.getItem('ammo-'+k)||'{}')}catch{return {}}};let S=null,status='loading';
+const calc=()=>{for(const k in C)D[k]=C[k].fn(...C[k].inputs.map(i=>D[i]))};
+const lists=()=>{for(const k of['saved','targets'])D[k]=Object.entries(mineOf(k)).map(([id,r])=>({...r,id}))};
+const run=n=>{for(const e of document.querySelectorAll(`[data-draw="${n}"]`))if(!e.closest('[hidden]'))F[n](e)},runAll=()=>{for(const n in F)run(n)};
+D.listings=[];D.history=[];lists();
+const load=async()=>{try{const r=await fetch('data/board.json',{cache:'no-cache'});if(!r.ok)throw 0;S=await r.json();D.listings=S.rows;D.history=S.days.map(d=>({id:d.date,...d}));calc();status='ok'}catch{if(!S)status='error'}runAll()};
+const dash={calc(id,o){C[id]=o;D[id]=o.fn(...o.inputs.map(i=>D[i]))},data:id=>({status:id==='saved'||id==='targets'?'ok':status,data:D[id]}),draw(n,f){if(f)F[n]=f;run(n)},setLink(v){history.replaceState(null,'','#'+v)}};
+const claude={use:async k=>k==='user'?{id:()=>'me'}:{doc:p=>{const a=p.split('/'),id=a.pop(),kind=a.pop(),w=row=>{const l=mineOf(kind);if(row)l[id]=row;else delete l[id];localStorage.setItem('ammo-'+kind,JSON.stringify(l));lists();runAll()};return{set:async x=>w(x),delete:async()=>w(null)}}}};
+const ORDER=['5.56 NATO','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.30-06','300 BLK','45 ACP','40 S&W','9mm','Rio RDL288'];
+const GRADES=['Match grade','Range grade','Dove load'];
+const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['price','Price',1],['rounds','Rounds',1],['stock','Stock shown'],['note','Notes']];
+dash.calc('offers',{inputs:['listings'],title:'Price per round',description:'Listed price divided by rounds in the pack.',
+ fn:(listings)=>listings.map(r=>({...r,price:+r.price,rounds:+r.rounds,per_round:Math.round(1e4*r.price/r.rounds)/1e4}))});
+const usd=v=>'$'+v.toFixed(2),safe=u=>/^https:\/\//.test(u)?u:null;
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(u,x)=>{const a=E('a','',x);if(safe(u)){a.href=u;a.target='_blank';a.rel='noopener'}return a};
+const col=g=>(g==='Match grade'?'#cc5c20':'#2a80b2'),open=new Set(['5.56 NATO']);
+const key=g=>{const k=E('i','key'+(g==='Match grade'?' sq':''));k.style.setProperty('--c',col(g));return k};
+let brand='';
+const live=()=>{const O=dash.data('offers');return O.status==='ok'?O.data.filter(o=>o.checked==='live'):[]};
+dash.draw('nstores',el=>{const L=live();el.textContent=L.length?new Set(L.map(o=>o.store)).size:'—'});
+dash.draw('unused',el=>{const d=live().map(o=>o.read_on).filter(Boolean).sort().pop();el.textContent=d?d3.utcFormat('%B %-d, %Y')(new Date(d+'T00:00:00Z')):'—'});
+dash.draw('brands',el=>{
+ const O=dash.data('offers');if(O.status!=='ok')return;
+ el.replaceChildren(new Option('All brands',''),...[...new Set(O.data.map(o=>o.brand))].sort().map(b=>new Option(b)));
+ el.value=brand;el.onchange=()=>{brand=el.value;dash.draw('groups')}});
+dash.draw('legend',el=>el.replaceChildren(...[['Match grade','Match grade'],['Range grade','Range grade (and Rio dove load)']].map(([g,t])=>{const s=E('span');s.append(key(g),t);return s}),E('span','mut','Each mark is one listing; the larger one is the lowest. Click a mark to open its store page.')));
+const lkey=o=>{let a=5381,b=52711;for(const c of o.url+'|'+o.rounds){const n=c.charCodeAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return 's'+a.toString(36)+b.toString(36)};
+const mine=id=>{const S=dash.data(id);return S.status==='ok'?S.data:[]};
+const write=async(sub,id,row)=>{let bad=false;try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const d=db.doc(`data/users/${await user.id()}/ammo/${sub}/${id}`);await(row?d.set(row):d.delete())}catch{bad=true}
+ for(const p of document.querySelectorAll('#unsaved'))p.hidden=!bad;return !bad};
+const star=o=>{const k=lkey(o),on=mine('saved').some(s=>s.id===k),b=E('button','star',on?'★':'☆');b.type='button';b.id='st-'+k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove from saved: ':'Save: ')+o.product);
+ b.onclick=()=>write('saved',k,on?null:{url:o.url,rounds:o.rounds,ammo:o.ammo,grade:o.grade,brand:o.brand,product:o.product,store:o.store,price:o.price,saved_on:o.read_on||''});return b};
+const keep=(el,fn)=>{const a=document.activeElement,i=el.contains(a)?a.id:'';fn();if(i)document.getElementById(i)?.focus({preventScroll:true})};
+const lowest=(ammo,grade)=>live().filter(o=>o.ammo===ammo&&(!grade||o.grade===grade)).sort((a,b)=>a.per_round-b.per_round)[0];
+const cents=v=>v<1?'$'+v.toFixed(3):usd(v);
+const simple=(heads,rows)=>{const w=E('div','scroll'),t=E('table','sm'),h=E('tr'),b=E('tbody'),q=E('thead');for(const[n,r]of heads)h.append(E('th',r?'n':'',n));q.append(h);for(const R of rows){const r=E('tr');R.forEach((c,i)=>{const d=E('td',heads[i][1]?'n':'');d.append(c);r.append(d)});b.append(r)}t.append(q,b);w.append(t);return w};
+const table=L=>{const w=E('div','scroll'),t=E('table'),h=E('tr'),b=E('tbody');t.dataset.source='offers';t.dataset.rowKey='id';
+ for(const[f,n,r]of COLS){const c=E('th',r?'n':'',n);if(f)c.dataset.field=f;h.append(c)}
+ for(const o of L){const r=E('tr'),p=E('td');r.dataset.key=o.id;p.append(link(o.url,o.product));
+  const st=E('td');st.append(star(o));
+  r.append(st,E('td','nw',o.brand),E('td','n',o.per_round<1?'$'+o.per_round.toFixed(3):usd(o.per_round)),p,E('td','',o.store),E('td','n',usd(o.price)),E('td','n',o.rounds.toLocaleString('en-US')),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
+ const q=E('thead');q.append(h);t.append(q,b);w.append(t);return w};
+dash.draw('groups',el=>{
+ const O=dash.data('offers');
+ if(O.status!=='ok'){el.replaceChildren(E('p','mut',O.status==='error'?'The listings could not be loaded.':'—'));return}
+ const l=document.querySelector('#fLive')?.value??'live',Q=(document.querySelector('#q')?.value||'').toLowerCase().split(/\s+/).filter(Boolean),T=mine('targets');
+ const A=O.data.filter(o=>(!brand||o.brand===brand)&&(!l||o.checked===l)&&Q.every(w=>`${o.ammo} ${o.brand} ${o.product} ${o.store} ${o.grade}`.toLowerCase().includes(w))).sort((a,b)=>a.per_round-b.per_round);
+ const max=Math.ceil(Math.max(...O.data.map(o=>o.per_round))*4)/4,pc=v=>v/max*100+'%';
+ const tip=E('div','tip');tip.hidden=true;const out=[];
+ ORDER.forEach((k,i)=>{
+  const L=A.filter(o=>o.ammo===k);if(!L.length)return;
+  const b=L.find(o=>o.checked==='live')||L[0],r=E('div','r'),s=E('div','st'),z=E('div','best'),t=E('button','tg'),nm=E('span'),p=E('div','pan');
+  p.id='g'+i;t.id='t'+i;t.type='button';t.setAttribute('aria-controls',p.id);
+  nm.append(E('b','',k),E('small','',L.length+(L.length===1?' listing':' listings')));t.append(nm);
+  if(T.some(t=>{const x=t.ammo===k&&lowest(k,t.grade);return x&&x.per_round<=t.target}))nm.append(E('small','met','Target met'));
+  const set=(v,q)=>{if(!q)v?open.add(k):open.delete(k);p.hidden=!v;t.setAttribute('aria-expanded',v)};set(Q.length?true:open.has(k),1);p._set=set;
+  r.onclick=e=>{if(!e.target.closest('a'))set(p.hidden)};
+  for(const o of L){
+   const d=E('a','d'+(o.id===b.id?' lo':'')+(o.grade==='Match grade'?' sq':''));d.style.left=pc(o.per_round);d.style.setProperty('--c',col(o.grade));
+   if(safe(o.url)){d.href=o.url;d.target='_blank';d.rel='noopener'}
+   d.setAttribute('aria-label',`${k}, ${o.brand}, ${o.grade}, ${o.store}, ${usd(o.per_round)} per round`);
+   d.tabIndex=-1;
+   d.onmouseenter=()=>{tip.replaceChildren(E('strong','',usd(o.per_round)+' per round'),E('div','',`${o.brand}, ${o.grade.toLowerCase()}`),E('div','',o.product),E('div','',`${o.store}, ${usd(o.price)} for ${o.rounds.toLocaleString('en-US')}`));tip.hidden=false;
+    const q=el.getBoundingClientRect(),g=d.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(q.width-212,g.left-q.left-90))+'px';
+    const y=g.bottom-q.top+4;tip.style.top=(y+tip.offsetHeight>q.height?g.top-q.top-tip.offsetHeight-4:y)+'px'};
+   d.onmouseleave=()=>{tip.hidden=true};s.append(d)}
+  const v=E('b','',usd(b.per_round));v.dataset.source='offers';v.dataset.field='per_round';v.dataset.where='id='+b.id;
+  z.append(v,link(b.url,b.brand+' at '+b.store));r.append(t,s,z);
+  for(const g of GRADES){const G=L.filter(o=>o.grade===g);
+   if(!G.length){if(g==='Match grade'&&k!=='Rio RDL288'&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
+   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0].per_round)} per round`));p.append(h,table(G))}
+  out.push(r,p)});
+ if(!out.length)out.push(E('p','mut','No listing matches. Clear the search or brand, or choose "Include unchecked prices" to see older ones.'));
+ const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t));x.style.left=pc(t);as.append(x)}
+ ax.append(E('span','nm'),as,E('span','best'));keep(el,()=>el.replaceChildren(ax,...out,tip))});
+const all=v=>{for(const p of document.querySelectorAll('.ap .pan'))p._set?.(v);if(v)ORDER.forEach(k=>open.add(k));else open.clear()};
+for(const e of document.querySelectorAll('#openAll'))e.addEventListener('click',()=>all(true));
+for(const e of document.querySelectorAll('#closeAll'))e.addEventListener('click',()=>all(false));
+for(const e of document.querySelectorAll('#q'))e.addEventListener('input',()=>dash.draw('groups'));
+for(const e of document.querySelectorAll('#fLive'))e.addEventListener('change',()=>dash.draw('groups'));
+// lineup: base, shoulder, neck, case mouth, overall length and bullet diameter in mm
+const SZ={'5.56 NATO':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'6.5 Creedmoor':[12,11.7,37.9,41.7,7.5,48.8,71.8,6.7],'6.5 Grendel':[11.2,10.9,29.2,32.7,7.4,38.7,57.4,6.7],'7.62x39':[11.35,10.1,30.5,33,8.6,38.7,56,7.9],'7.62x51 NATO':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.30-06':[12,11.2,49.5,53.6,8.6,63.3,84.8,7.8],'300 BLK':[9.6,9.2,27.5,30,8.5,34.7,57.4,7.8],'45 ACP':[12,12,10,11,12,22.8,32.4,11.5],'40 S&W':[10.8,10.8,10,11,10.8,21.6,28.8,10.2],'9mm':[9.9,9.8,9,10,9.7,19.2,29.7,9]};
+const round=k=>{
+ const s=d3.create('svg').attr('viewBox','-19 -91 38 91').attr('preserveAspectRatio','xMidYMax meet').attr('aria-hidden','true'),g=s.append('g').attr('class','up');
+ const P=(d,f)=>g.append('path').attr('d',d).style('fill',f),R=(x,y,w,t,f,rx=0)=>g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',t).attr('rx',rx).style('fill',f);
+ if(k==='Rio RDL288'){R(-10.2,-58.5,20.4,46,'#b3261e',1.2);R(3.2,-58.5,7,46,'#861a14',1.2);R(-7.6,-57,2.2,44,'#db5a4e',1);R(-10.2,-58.5,20.4,2.4,'#861a14',1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);return s.node()}
+ const[b,sd,sy,ny,nd,cl,ol,bd]=SZ[k],pistol=ol<40,B=b/2,S2=sd/2,N=nd/2,D=bd/2,t=pistol?.52:.14,o=ol-cl;
+ const nose=f=>`M${f?D*.3:-D},${-cl+1}V${-cl-o*(pistol?.15:.3)}C${f?D*.3:-D},${-cl-o*.75} ${f?D*.12:-D*t*1.9},${-ol+.6} ${f?0:-D*t},${-ol}H${D*t}C${D*t*1.9},${-ol+.6} ${D},${-cl-o*.75} ${D},${-cl-o*(pistol?.15:.3)}V${-cl+1}Z`;
+ P(nose(0),'#c26a3d');P(nose(1),'#8f4523');
+ const body=(l,rt)=>`M${l*B},-3.2L${l*S2},${-sy}L${l*N},${-ny}V${-cl}H${rt*N}V${-ny}L${rt*S2},${-sy}L${rt*B},-3.2Z`;
+ P(body(-1,1),'#cf9f3f');P(body(.32,1),'#9a7024');P(body(-.72,-.48),'#efd083');
+ R(-B*.86,-3.3,B*1.72,1.6,'#7d5a1c');R(-B,-1.7,B*2,1.7,'#b98a32',.4);R(B*.32,-1.7,B*.68,1.7,'#8a6421',.4);
+ return s.node()};
+dash.draw('lineup',el=>{
+ if(dash.data('offers').status!=='ok'){el.replaceChildren();return}
+ keep(el,()=>el.replaceChildren(...ORDER.map((k,i)=>{const o=lowest(k),b=E('button','rd');b.type='button';b.id='rd'+i;b.setAttribute('aria-label',o?`${k}, lowest ${usd(o.per_round)} per round. Show listings`:`${k}, none in stock`);
+  const v=E('b','',o?usd(o.per_round):'—');if(o){v.dataset.source='offers';v.dataset.field='per_round';v.dataset.where='id='+o.id}
+  b.append(round(k),v,E('span','',k));
+  b.onclick=()=>{open.add(k);dash.draw('groups');document.getElementById('t'+i)?.closest('.r')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b})))});
+// update status
+dash.draw('when',el=>{const t=v=>new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+ el.textContent=S?(S.problem?S.problem+' Showing prices from ':'Prices updated ')+t(S.updated)+'. Checked nightly around 12:00am Central.':status==='error'?'The prices could not be loaded. Check your connection and reload.':'Loading prices…'});
+// watchlist
+dash.draw('targets',el=>{
+ const T=dash.data('targets');if(T.status!=='ok'){el.replaceChildren(E('p','mut',T.status==='error'?'Your targets could not be loaded.':'—'));return}
+ if(!T.data.length){el.replaceChildren(E('p','mut','No targets yet. Pick an ammunition type and a price above.'));return}
+ const R=[...T.data].sort((a,b)=>ORDER.indexOf(a.ammo)-ORDER.indexOf(b.ammo)).map(t=>{const x=lowest(t.ammo,t.grade),hit=x&&x.per_round<=t.target,b=E('button','btn','Remove');b.type='button';b.setAttribute('aria-label',`Remove target for ${t.ammo}`);b.onclick=()=>write('targets',t.id,null);
+  const v=E('span');if(x)v.append(cents(x.per_round)+' ',link(x.url,x.brand+' at '+x.store));else v.textContent='None in stock';
+  return[t.ammo,t.grade||'Any grade',cents(+t.target),x?E('span',hit?'met':'',hit?'Target met':cents(x.per_round-t.target)+' above'):'',v,b]});
+ el.replaceChildren(simple([['Ammunition'],['Grade'],['Target',1],['Status'],['Lowest now'],['']],R))});
+dash.draw('saved',el=>{
+ const S=dash.data('saved'),O=dash.data('offers');if(S.status!=='ok'||O.status!=='ok'){el.replaceChildren(E('p','mut',S.status==='error'?'Your saved listings could not be loaded.':'—'));return}
+ if(!S.data.length){el.replaceChildren(E('p','mut','Nothing saved yet. On the Prices tab, tap the star next to a listing.'));return}
+ const R=S.data.map(s=>{const x=O.data.find(o=>o.url===s.url&&o.rounds===+s.rounds),ok=x&&x.checked==='live',d=ok?x.price-s.price:0,p=E('span');p.append(link(s.url,s.product));
+  return[star({...s,rounds:+s.rounds}),s.ammo,p,s.store,usd(+s.price),ok?usd(x.price):'—',!ok?(x?'Not checked':'Not in the latest update'):Math.abs(d)<.005?'No change':E('span',d<0?'met':'',(d<0?'Down ':'Up ')+usd(Math.abs(d)))]});
+ keep(el,()=>el.replaceChildren(simple([['Save'],['Ammunition'],['Listing'],['Store'],['When saved',1],['Now',1],['Change']],R)))});
+for(const f of document.querySelectorAll('#tForm'))f.addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),a=g('tAmmo').value,gr=a==='Rio RDL288'?'':g('tGrade').value,v=+g('tPrice').value;if(!(v>0))return;
+ if(await write('targets','t'+ORDER.indexOf(a)+(gr?gr[0]:'A'),{ammo:a,grade:gr,target:v}))g('tPrice').value=''});
+// calculator
+dash.draw('calc',el=>{
+ const O=dash.data('offers');if(O.status!=='ok'){el.replaceChildren(E('p','mut','—'));return}
+ const g=i=>document.getElementById(i)?.value||'',a=g('cAmmo'),gr=g('cGrade'),n=Math.floor(+g('cRounds')),sh=Math.max(0,+g('cShip')||0),tx=Math.max(0,+g('cTax')||0);
+ if(!(n>0)){el.replaceChildren(E('p','mut','Enter the number of rounds you need.'));return}
+ const L=live().filter(o=>o.ammo===a&&(!gr||a==='Rio RDL288'||o.grade===gr)).map(o=>{const k=Math.ceil(n/o.rounds),st=parseInt(String(o.stock).replace(/,/g,''));return{o,k,got:k*o.rounds,total:k*o.price*(1+tx/100)+sh,short:st>0&&!/\+/.test(o.stock)&&st<k}}).sort((x,y)=>x.short-y.short||x.total-y.total).slice(0,10);
+ if(!L.length){el.replaceChildren(E('p','mut','No in-stock listing for that grade.'));return}
+ el.replaceChildren(simple([['Total',1],['Listing'],['Store'],['Packs',1],['Rounds you get',1],['Per round, all in',1],['Stock']],L.map(({o,k,got,total,short},i)=>{const p=E('span');p.append(link(o.url,o.product));return[E(i?'span':'strong','',usd(total)),p,o.store,`${k} × ${o.rounds.toLocaleString('en-US')}`,got.toLocaleString('en-US'),cents(total/got),short?'Only '+o.stock:o.stock]})))});
+const CF=['cAmmo','cGrade','cRounds','cShip','cTax'];
+try{const s=JSON.parse(localStorage.getItem('ammo-calc')||'{}');for(const i of CF)if(s[i]!=null)for(const e of document.querySelectorAll('#'+i)){const w=e.value;e.value=s[i];if(e.value!==String(s[i]))e.value=w}}catch{}
+for(const i of CF)for(const e of document.querySelectorAll('#'+i))e.addEventListener('input',()=>{try{localStorage.setItem('ammo-calc',JSON.stringify(Object.fromEntries(CF.map(k=>[k,document.getElementById(k)?.value]))))}catch{}dash.draw('calc')});
+// history
+dash.calc('trend',{inputs:['history'],title:'Lowest price per round by day',description:'One row per day, ammunition and grade, from the nightly update.',
+ fn:(history)=>history.flatMap(h=>(typeof h.lows==='string'?JSON.parse(h.lows):h.lows||[]).map(l=>({date:h.date,ammo:l.ammo,grade:l.grade,low:+l.low,store:l.store}))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)});
+const day=s=>new Date(s+'T00:00:00Z'),nice=s=>d3.utcFormat('%b %-d')(day(s)),hA=()=>document.querySelector('#hAmmo')?.value||ORDER[0];
+dash.draw('hlegend',el=>el.replaceChildren(...(hA()==='Rio RDL288'?['Dove load']:['Match grade','Range grade']).map(g=>{const s=E('span');s.append(key(g),g);return s})));
+dash.draw('hchart',el=>{
+ const H=dash.data('trend');if(H.status!=='ok'){el.replaceChildren(E('p','mut',H.status==='error'?'The price history could not be loaded.':'—'));return}
+ const R=H.data.filter(r=>r.ammo===hA());if(!R.length){el.replaceChildren(E('p','mut','No history for this ammunition yet.'));return}
+ const W=el.clientWidth||600,HT=280,m={l:52,r:18,t:12,b:30},ds=[...new Set(R.map(r=>r.date))].sort(),hi=d3.max(R,r=>r.low)*1.15;
+ const x=d3.scaleUtc(ds.length>1?[day(ds[0]),day(ds.at(-1))]:[+day(ds[0])-864e5,+day(ds[0])+864e5],[m.l,W-m.r]),y=d3.scaleLinear([0,hi],[HT-m.b,m.t]).nice(5);
+ const s=d3.create('svg').attr('role','img').attr('aria-label',`Lowest price per round for ${hA()} from ${nice(ds[0])} to ${nice(ds.at(-1))}`).attr('viewBox',`0 0 ${W} ${HT}`);
+ for(const t of y.ticks(5)){s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('x',m.l-8).attr('y',y(t)+4).attr('text-anchor','end').text(usd(t))}
+ const every=Math.ceil(ds.length/Math.max(2,Math.floor((W-m.l-m.r)/70)));ds.forEach((d,i)=>{if((ds.length-1-i)%every===0)s.append('text').attr('x',x(day(d))).attr('y',HT-8).attr('text-anchor','middle').text(nice(d))});
+ const tip=E('div','tip');tip.hidden=true;
+ for(const g of GRADES){const G=R.filter(r=>r.grade===g);if(!G.length)continue;const sq=g==='Match grade';
+  s.append('path').attr('d',d3.line(r=>x(day(r.date)),r=>y(r.low))(G)).style('fill','none').style('stroke',col(g)).style('stroke-width',2);
+  if(ds.length<=45)for(const r of G)s.append(sq?'rect':'circle').attr(sq?'x':'cx',x(day(r.date))-(sq?4:0)).attr(sq?'y':'cy',y(r.low)-(sq?4:0)).attr(sq?'width':'r',sq?8:4.5).attr(sq?'height':'data-r',sq?8:'').style('fill',col(g))}
+ const move=e=>{const b=el.getBoundingClientRect(),px=e.clientX-b.left,d=ds.reduce((a,c)=>Math.abs(x(day(c))-px)<Math.abs(x(day(a))-px)?c:a);tip.replaceChildren(E('strong','',nice(d)),...R.filter(r=>r.date===d).map(r=>E('div','',`${r.grade}: ${cents(r.low)} at ${r.store}`)));tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-212,x(day(d))-105))+'px';tip.style.top='8px'};
+ s.on('pointermove',move).on('pointerdown',move).on('pointerleave',()=>{tip.hidden=true});
+ el.replaceChildren(s.node(),...(ds.length<2?[E('p','mut',`Tracking started ${nice(ds[0])}. Each daily update adds a point, so a trend line appears from the second day.`)]:[]),tip)});
+dash.draw('changes',el=>{
+ const H=dash.data('trend');if(H.status!=='ok'){el.replaceChildren(E('p','mut','—'));return}
+ const ds=[...new Set(H.data.map(r=>r.date))].sort(),now=ds.at(-1),prev=ds.at(-2);if(!prev){el.replaceChildren(E('p','mut','Changes appear here after the next daily update.'));return}
+ const at=(r,d)=>H.data.find(z=>z.date===d&&z.ammo===r.ammo&&z.grade===r.grade);
+ el.replaceChildren(simple([['Ammunition'],['Grade'],[nice(prev),1],[nice(now),1],['Change'],['Lowest so far',1]],H.data.filter(r=>r.date===now).sort((a,b)=>ORDER.indexOf(a.ammo)-ORDER.indexOf(b.ammo)).map(r=>{const p=at(r,prev),d=p?r.low-p.low:0,mn=d3.min(H.data.filter(z=>z.ammo===r.ammo&&z.grade===r.grade),z=>z.low);
+  return[r.ammo,r.grade,p?cents(p.low):'—',cents(r.low),!p?'New':Math.abs(d)<.0005?'No change':E('span',d<0?'met':'',(d<0?'Down ':'Up ')+cents(Math.abs(d))),cents(mn)]})))});
+for(const e of document.querySelectorAll('#hAmmo'))e.addEventListener('change',()=>{dash.draw('hlegend');dash.draw('hchart')});
+// tabs
+const VIEWS=['prices','watchlist','calculator','history'];
+const show=(v,link)=>{if(!VIEWS.includes(v))v='prices';for(const p of document.querySelectorAll('#unsaved'))p.hidden=true;for(const s of document.querySelectorAll('.ap .view'))s.hidden=s.id!==v;for(const b of document.querySelectorAll('.ap .tab')){b.setAttribute('aria-selected',b.dataset.view===v);b.tabIndex=b.dataset.view===v?0:-1}if(link)dash.setLink?.(v)};
+for(const b of document.querySelectorAll('.ap .tab')){b.addEventListener('click',()=>show(b.dataset.view,true));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const T=[...document.querySelectorAll('.ap .tab')],n=T[(T.indexOf(b)+d+T.length)%T.length];show(n.dataset.view,true);n.focus()})}
+new MutationObserver(m=>{if(m.some(x=>x.target.matches('.view')))runAll()}).observe(document,{subtree:true,attributes:true,attributeFilter:['hidden']});
+const go=()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))show(v)};addEventListener('hashchange',go);go();
+let was=null;let wasV='';addEventListener('beforeprint',()=>{was=was||[...open];wasV=wasV||VIEWS.find(v=>document.querySelector('#'+v+':not([hidden])'))||'prices';for(const s of document.querySelectorAll('.ap .view'))s.hidden=false;for(const n of ['targets','saved','calc','hlegend','hchart','changes'])dash.draw(n);all(true)});addEventListener('afterprint',()=>{if(!was)return;show(wasV);wasV='';const w=was;was=null;all(false);w.forEach(k=>open.add(k));dash.draw('groups')});
+load();addEventListener('storage',()=>{lists();runAll()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&Date.now()-Date.parse(S.updated)>864e5)load()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
