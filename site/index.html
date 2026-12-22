@@ -83,7 +83,7 @@
 .ap .shelf{background:var(--od);color:var(--paper);overflow-x:auto}
 .ap .shelf .w{padding-top:18px;padding-bottom:16px}
 .ap .shelf p{max-width:none;margin:0 0 6px;font-size:14px;color:#dcdac2}
-.ap .line{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));min-height:266px;position:relative}
+.ap .line{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));min-height:266px;row-gap:18px;position:relative}
 .ap .rd{display:grid;grid-template-rows:200px auto auto;align-content:start;justify-items:center;gap:2px;padding:0 0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px;min-width:0}
 .ap .rd svg{display:block;align-self:end;width:100%;height:200px;border-bottom:6px solid var(--odd)}
 .ap .rd b{font-size:22px;font-weight:700;color:var(--yel);font-variant-numeric:tabular-nums;margin-top:8px}
@@ -91,7 +91,7 @@
 .ap .rd:hover{background:var(--odd)}.ap .rd:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .ap .rd .up{transition:transform .15s}.ap .rd:hover .up{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.ap .rd .up{transition:none}}
-@media(max-width:860px){.ap .line{grid-template-columns:repeat(11,84px);width:max-content}}
+@media(max-width:860px){.ap .line{grid-template-columns:repeat(16,84px);width:max-content}}
 .ap h2{font-family:var(--sten);font-weight:400;font-size:26px;line-height:1.15;margin:34px 0 8px}
 .ap .view>.w{padding-bottom:36px}.ap .view>.w>h2:first-child{margin-top:28px}
 .ap .ctl{background:var(--tint);padding:14px;border-radius:6px;margin:20px 0 4px}
@@ -123,7 +123,7 @@
 .ap .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
 .ap .status p{margin:0;flex:1 1 200px;font-size:14px;color:#e8e6d0}
 .ap .status .btn{background:var(--yel);border-color:var(--yel);color:#23260f}.ap .status .btn:disabled{opacity:.6}
-@media(max-width:860px){.ap .line{grid-template-columns:repeat(11,98px)}}
+@media(max-width:860px){.ap .line{grid-template-columns:repeat(16,98px)}}
 @media(max-width:640px){.ap .hero{padding:18px 0 14px}.ap .hero h1{font-size:34px;margin-bottom:8px}}
 </style>
 <script src="d3.min.js"></script></head><body>
@@ -163,6 +163,8 @@
 <p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads.</p>
 <p>Soft-point and other hunting or defense loads are left out. For .30-06 that is most of what stores carry. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
 <p>"7.62mm" can mean two rounds that are not interchangeable, so both are here: 7.62x39 (AK-type rifles) and 7.62x51 NATO.</p>
+<p>.308 Winchester and 7.62x51 NATO have nearly the same dimensions but are not identical, so they are listed separately. A listing that names both is under 7.62x51 NATO. Use what is marked on your rifle.</p>
+<p>"8mm" here is 8mm Mauser (8x57 JS), not 8mm Lebel. Surplus 8mm usually has corrosive primers; those listings say so, and the rifle needs cleaning right after use. .303 is .303 British, and 7.5x54 French is the MAS cartridge, not 7.5x55 Swiss.</p>
 <p>Stores sell Rio SKU RDL288 as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply to it. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</p>
 <p class="mut">Some stores refuse automated visits or could not be reached. "Include unchecked prices" adds their older prices: either from the last successful update, as the note says, or from search-engine copies that are weeks to months old. Tactical Surplus USA and Bulk Munitions, both unchecked, have mixed buyer reviews. Some states restrict online ammunition sales, and some stores won't ship to certain states.</p>
 </div></div></div>
@@ -173,7 +175,7 @@
 <h2 id="targets">Target prices</h2>
 <p>Set the most you want to pay per round. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
 <form id="tForm" class="ctl">
-<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
 <label class="fld">Grade<select id="tGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Price per round, $<input id="tPrice" class="in num" type="number" inputmode="decimal" min="0.01" max="20" step="0.001" required></label>
 <button id="tSave" class="btn" type="submit">Save target</button>
@@ -189,7 +191,7 @@
 <h2 id="calc">What will it cost?</h2>
 <p>Enter how many rounds you need. The list ranks in-stock listings by the total you would pay, buying whole packs.</p>
 <div class="ctl">
-<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
 <label class="fld">Grade<select id="cGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Rounds needed<input id="cRounds" class="in num" type="number" inputmode="numeric" min="1" max="100000" step="1" value="1000"></label>
 <label class="fld">Shipping per order, $<input id="cShip" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="0"></label>
@@ -203,7 +205,7 @@
 <section id="history" class="view" hidden>
 <div class="w">
 <h2 id="hist">Lowest price per round over time</h2>
-<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><option>5.56 NATO</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.30-06</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label></div>
+<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label></div>
 <div class="lg" data-draw="hlegend"></div>
 <div id="hchart" class="hist" data-draw="hchart" data-source="trend"></div>
 <h2 id="changes">Change since the previous update</h2>
@@ -221,7 +223,7 @@ D.listings=[];D.history=[];lists();
 const load=async()=>{try{const r=await fetch('data/board.json',{cache:'no-cache'});if(!r.ok)throw 0;S=await r.json();D.listings=S.rows;D.history=S.days.map(d=>({id:d.date,...d}));calc();status='ok'}catch{if(!S)status='error'}runAll()};
 const dash={calc(id,o){C[id]=o;D[id]=o.fn(...o.inputs.map(i=>D[i]))},data:id=>({status:id==='saved'||id==='targets'?'ok':status,data:D[id]}),draw(n,f){if(f)F[n]=f;run(n)},setLink(v){history.replaceState(null,'','#'+v)}};
 const claude={use:async k=>k==='user'?{id:()=>'me'}:{doc:p=>{const a=p.split('/'),id=a.pop(),kind=a.pop(),w=row=>{const l=mineOf(kind);if(row)l[id]=row;else delete l[id];localStorage.setItem('ammo-'+kind,JSON.stringify(l));lists();runAll()};return{set:async x=>w(x),delete:async()=>w(null)}}}};
-const ORDER=['5.56 NATO','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.30-06','300 BLK','45 ACP','40 S&W','9mm','Rio RDL288'];
+const ORDER=['5.56 NATO','.224 Valkyrie','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.303 British','8mm Mauser','7.5x54 French','300 BLK','45 ACP','40 S&W','9mm','Rio RDL288'];
 const GRADES=['Match grade','Range grade','Dove load'];
 const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['price','Price',1],['rounds','Rounds',1],['stock','Stock shown'],['note','Notes']];
 dash.calc('offers',{inputs:['listings'],title:'Price per round',description:'Listed price divided by rounds in the pack.',
@@ -295,7 +297,7 @@ for(const e of document.querySelectorAll('#closeAll'))e.addEventListener('click'
 for(const e of document.querySelectorAll('#q'))e.addEventListener('input',()=>dash.draw('groups'));
 for(const e of document.querySelectorAll('#fLive'))e.addEventListener('change',()=>dash.draw('groups'));
 // lineup: base, shoulder, neck, case mouth, overall length and bullet diameter in mm
-const SZ={'5.56 NATO':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'6.5 Creedmoor':[12,11.7,37.9,41.7,7.5,48.8,71.8,6.7],'6.5 Grendel':[11.2,10.9,29.2,32.7,7.4,38.7,57.4,6.7],'7.62x39':[11.35,10.1,30.5,33,8.6,38.7,56,7.9],'7.62x51 NATO':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.30-06':[12,11.2,49.5,53.6,8.6,63.3,84.8,7.8],'300 BLK':[9.6,9.2,27.5,30,8.5,34.7,57.4,7.8],'45 ACP':[12,12,10,11,12,22.8,32.4,11.5],'40 S&W':[10.8,10.8,10,11,10.8,21.6,28.8,10.2],'9mm':[9.9,9.8,9,10,9.7,19.2,29.7,9]};
+const SZ={'5.56 NATO':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'.224 Valkyrie':[10.7,10.2,30.3,33.5,6.5,40.6,57.4,5.7],'6.5 Creedmoor':[12,11.7,37.9,41.7,7.5,48.8,71.8,6.7],'6.5 Grendel':[11.2,10.9,29.2,32.7,7.4,38.7,57.4,6.7],'7.62x39':[11.35,10.1,30.5,33,8.6,38.7,56,7.9],'7.62x51 NATO':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.308 Win':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.30-06':[12,11.2,49.5,53.6,8.6,63.3,84.8,7.8],'.303 British':[13.5,10.2,45.5,48.2,8.6,56.4,78.1,7.9],'8mm Mauser':[11.95,10.95,46.4,49.5,9.1,57,82,8.2],'7.5x54 French':[12.3,11.2,42.8,46,8.6,53.6,76,7.8],'300 BLK':[9.6,9.2,27.5,30,8.5,34.7,57.4,7.8],'45 ACP':[12,12,10,11,12,22.8,32.4,11.5],'40 S&W':[10.8,10.8,10,11,10.8,21.6,28.8,10.2],'9mm':[9.9,9.8,9,10,9.7,19.2,29.7,9]};
 const round=k=>{
  const s=d3.create('svg').attr('viewBox','-19 -91 38 91').attr('preserveAspectRatio','xMidYMax meet').attr('aria-hidden','true'),g=s.append('g').attr('class','up');
  const P=(d,f)=>g.append('path').attr('d',d).style('fill',f),R=(x,y,w,t,f,rx=0)=>g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',t).attr('rx',rx).style('fill',f);
