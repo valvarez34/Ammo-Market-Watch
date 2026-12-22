@@ -1,6 +1,6 @@
 # Ammo Price Board
 
-Lowest online price per round for 11 ammunition types, grouped by match and range grade, with links to each store.
+Lowest online price per round for 22 ammunition types, grouped by weapon type and grade, with links to each store.
 
 - `site/` is the website. It has no build step.
 - `site/data/board.json` holds the prices. A nightly update outside this repository reads the store pages around 12:00am Central and saves them here with `tools/save_prices.py`.
