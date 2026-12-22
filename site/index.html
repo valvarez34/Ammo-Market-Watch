@@ -83,7 +83,7 @@
 .ap .shelf{background:var(--od);color:var(--paper);overflow-x:auto}
 .ap .shelf .w{padding-top:18px;padding-bottom:16px}
 .ap .shelf p{max-width:none;margin:0 0 6px;font-size:14px;color:#dcdac2}
-.ap .line{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));min-height:600px;row-gap:14px;position:relative}
+.ap .line{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-height:600px;row-gap:14px;position:relative}
 .ap .gunset{display:grid;grid-column:span var(--n);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .ap .gunset h3{grid-column:1/-1;justify-self:start;position:sticky;left:0;margin:0 0 2px;font:400 19px/1.2 var(--sten);color:var(--yel)}
 .ap h3.gun{margin:10px 0 0}
@@ -102,7 +102,7 @@
 .ap .rd:hover{background:var(--odd)}.ap .rd:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .ap .rd .up{transition:transform .15s}.ap .rd:hover .up{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.ap .rd .up{transition:none}}
-@media(max-width:1130px){.ap .line{display:flex;gap:26px;min-height:290px;width:max-content}.ap .gunset{grid-template-columns:repeat(var(--n),98px)}}
+@media(max-width:1240px){.ap .line{display:flex;gap:26px;min-height:290px;width:max-content}.ap .gunset{grid-template-columns:repeat(var(--n),98px)}}
 .ap h2{font-family:var(--sten);font-weight:400;font-size:26px;line-height:1.15;margin:34px 0 8px}
 .ap .view>.w{padding-bottom:36px}.ap .view>.w>h2:first-child{margin-top:28px}
 .ap .ctl{background:var(--tint);padding:14px;border-radius:6px;margin:20px 0 4px}
@@ -242,7 +242,7 @@
 <div><dt>7.5x54 French</dt><dd>The MAS cartridge, not 7.5x55 Swiss.</dd></div>
 <div><dt>.22 LR</dt><dd>Fits many rifles and pistols, but is listed once, under Rifle. Shot shells and defense loads are left out.</dd></div>
 <div><dt>00 Buckshot</dt><dd>12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. #1 and #4 buckshot are under those shot sizes.</dd></div>
-<div><dt>#1 to #10 shot</dt><dd>12 gauge only. A smaller number means larger pellets. Each size is split by metal, because prices differ: lead, steel, bismuth or blend, and tungsten. #1 and #4 buckshot have their own group, since those pellets are far larger than #1 and #4 birdshot. Half sizes, such as #7-1/2, and boxes of mixed sizes are left out. When a title does not name the metal, it is judged from the product line, so check the listing where only steel or other non-toxic shot is allowed.</dd></div>
+<div><dt>#1 to #10 shot</dt><dd>12 gauge only. A smaller number means larger pellets. Each size is split by metal, because prices differ: lead, steel, bismuth or blend, and tungsten. #1 and #4 buckshot have their own group, since those pellets are far larger than #1 and #4 birdshot. #7-1/2 is listed too; other half sizes, such as #8-1/2, and boxes of mixed sizes are left out. When a title does not name the metal, it is judged from the product line, so check the listing where only steel or other non-toxic shot is allowed.</dd></div>
 </dl>
 </div></details>
 <details class="info"><summary><b>Stores and updates</b><span>19 stores, read nightly</span></summary>
@@ -265,7 +265,7 @@
 <h2 id="targets">Target prices</h2>
 <p>Set the most you want to pay per round, before shipping. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
 <form id="tForm" class="ctl">
-<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
+<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#7-1/2 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
 <label class="fld">Grade<select id="tGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Price per round, $<input id="tPrice" class="in num" type="number" inputmode="decimal" min="0.01" max="20" step="0.001" required></label>
 <button id="tSave" class="btn" type="submit">Save target</button>
@@ -281,7 +281,7 @@
 <h2 id="calc">What will it cost?</h2>
 <p>Enter how many rounds you need. The list ranks in-stock listings by the total you would pay, buying whole packs.</p>
 <div class="ctl">
-<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
+<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#7-1/2 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
 <label class="fld">Grade<select id="cGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Rounds needed<input id="cRounds" class="in num" type="number" inputmode="numeric" min="1" max="100000" step="1" value="1000"></label>
 <label class="fld">Shipping per order, $<input id="cShipping" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" placeholder="Automatic"></label>
@@ -296,7 +296,7 @@
 <div class="w">
 <h2 id="hist">Lowest price per round over time</h2>
 <p>These are store prices before shipping.</p>
-<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label></div>
+<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#7-1/2 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label></div>
 <div class="lg" data-draw="hlegend"></div>
 <div id="hchart" class="hist" data-draw="hchart" data-source="trend"></div>
 <h2 id="changes">Change since the previous update</h2>
@@ -314,7 +314,7 @@ D.listings=[];D.history=[];lists();
 const load=async()=>{try{const r=await fetch('data/board.json',{cache:'no-cache'});if(!r.ok)throw 0;S=await r.json();D.listings=S.rows;D.history=S.days.map(d=>({id:d.date,...d}));calc();status='ok'}catch{if(!S)status='error'}runAll()};
 const dash={calc(id,o){C[id]=o;D[id]=o.fn(...o.inputs.map(i=>D[i]))},data:id=>({status:id==='saved'||id==='targets'?'ok':status,data:D[id]}),draw(n,f){if(f)F[n]=f;run(n)},setLink(v){history.replaceState(null,'','#'+v)}};
 const claude={use:async k=>k==='user'?{id:()=>'me'}:{doc:p=>{const a=p.split('/'),id=a.pop(),kind=a.pop(),w=row=>{const l=mineOf(kind);if(row)l[id]=row;else delete l[id];localStorage.setItem('ammo-'+kind,JSON.stringify(l));lists();runAll()};return{set:async x=>w(x),delete:async()=>w(null)}}}};
-const SHOT=[1,2,3,4,5,6,7,8,9,10].map(n=>'#'+n+' Shot');
+const SHOT=[1,2,3,4,5,6,7,'7-1/2',8,9,10].map(n=>'#'+n+' Shot');
 const GUNS=[['Rifle',['5.56 NATO','.223 Rem','.224 Valkyrie','.243 Win','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.30-30','.303 British','8mm Mauser','7.5x54 French','300 BLK','.22 LR']],['Pistol',['45 ACP','40 S&W','9mm','.38 Special']],['Shotgun',['00 Buckshot',...SHOT]]],ORDER=GUNS.flatMap(g=>g[1]),SOLO=k=>ONE[k]&&!SHOT.includes(k),ONE={'00 Buckshot':'Buckshot','.243 Win':'Hunting load','.30-30':'Hunting load',...Object.fromEntries(SHOT.map(k=>[k,'Any shot']))};
 const GRADES=['Match grade','Range grade','Hunting load','Lead shot','Steel shot','Bismuth or blend','Tungsten shot','Buckshot'];
 const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['rounds','Rounds',1],['price','Price',1],['','Shipping',1],['total','Total',1],['stock','Stock shown'],['note','Notes']];
@@ -464,7 +464,7 @@ const SZ={'.223 Rem':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'.243 Win':[12,11.5,39.
 const round=k=>{
  const s=d3.create('svg').attr('viewBox','-19 -91 38 91').attr('preserveAspectRatio','xMidYMax meet').attr('aria-hidden','true'),g=s.append('g').attr('class','up');
  const P=(d,f)=>g.append('path').attr('d',d).style('fill',f),R=(x,y,w,t,f,rx=0)=>g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',t).attr('rx',rx).style('fill',f);
- if(!SZ[k]){const n=k.match(/^#(\d+)/)?.[1],[c1,c2,c3]=n?['#b3261e','#861a14','#db5a4e']:['#3f6f8f','#294c64','#7fa9c4'];R(-10.2,-58.5,20.4,46,c1,1.2);R(3.2,-58.5,7,46,c2,1.2);R(-7.6,-57,2.2,44,c3,1);R(-10.2,-58.5,20.4,2.4,c2,1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);if(n)g.append('text').attr('y',-31).attr('text-anchor','middle').style('font','700 12px var(--sten)').style('fill','#fff').text(n);return s.node()}
+ if(!SZ[k]){const n=k.match(/^#(\S+)/)?.[1].replace('-1/2','.5'),[c1,c2,c3]=n?['#b3261e','#861a14','#db5a4e']:['#3f6f8f','#294c64','#7fa9c4'];R(-10.2,-58.5,20.4,46,c1,1.2);R(3.2,-58.5,7,46,c2,1.2);R(-7.6,-57,2.2,44,c3,1);R(-10.2,-58.5,20.4,2.4,c2,1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);if(n)g.append('text').attr('y',-31).attr('text-anchor','middle').style('font','700 12px var(--sten)').style('fill','#fff').text(n);return s.node()}
  const[b,sd,sy,ny,nd,cl,ol,bd]=SZ[k],pistol=ol<40,B=b/2,S2=sd/2,N=nd/2,D=bd/2,t=pistol?.52:.14,o=ol-cl;
  const nose=f=>`M${f?D*.3:-D},${-cl+1}V${-cl-o*(pistol?.15:.3)}C${f?D*.3:-D},${-cl-o*.75} ${f?D*.12:-D*t*1.9},${-ol+.6} ${f?0:-D*t},${-ol}H${D*t}C${D*t*1.9},${-ol+.6} ${D},${-cl-o*.75} ${D},${-cl-o*(pistol?.15:.3)}V${-cl+1}Z`;
  P(nose(0),'#c26a3d');P(nose(1),'#8f4523');
@@ -474,7 +474,7 @@ const round=k=>{
  return s.node()};
 dash.draw('lineup',el=>{
  if(dash.data('offers').status!=='ok'){el.replaceChildren();return}
- keep(el,()=>el.replaceChildren(...GUNS.flatMap(([gn,ks])=>d3.range(0,ks.length,11).map(i=>[gn,ks.slice(i,i+11),i])).map(([gn,ks,more])=>{const box=E('div','gunset');box.style.setProperty('--n',ks.length);box.append(E('h3','',more?'More '+gn.toLowerCase():gn),...ks.map(k=>{const i=ORDER.indexOf(k),o=lowest(k,'',F$),b=E('button','rd');b.type='button';b.id='rd'+i;b.setAttribute('aria-label',o?`${k}, lowest ${usd(o[F$])} per round. Show listings`:`${k}, none in stock`);
+ keep(el,()=>el.replaceChildren(...GUNS.flatMap(([gn,ks])=>d3.range(0,ks.length,12).map(i=>[gn,ks.slice(i,i+12),i])).map(([gn,ks,more])=>{const box=E('div','gunset');box.style.setProperty('--n',ks.length);box.append(E('h3','',more?'More '+gn.toLowerCase():gn),...ks.map(k=>{const i=ORDER.indexOf(k),o=lowest(k,'',F$),b=E('button','rd');b.type='button';b.id='rd'+i;b.setAttribute('aria-label',o?`${k}, lowest ${usd(o[F$])} per round. Show listings`:`${k}, none in stock`);
   const v=E('b','',o?usd(o[F$]):'—');if(o){v.dataset.source='offers';v.dataset.field=F$;v.dataset.where='id='+o.id}
   b.append(round(k),v,E('span','',k));
   b.onclick=()=>{open.add(gn);open.add(k);dash.draw('groups');document.getElementById('t'+i)?.closest('.r')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b}));return box})))});
