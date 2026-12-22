@@ -94,6 +94,7 @@
 .ap .gt span{min-width:0}.ap .gt b{display:block;font:400 24px/1.2 var(--sten);color:var(--yel)}
 .ap .gt small{display:block;font-size:14px;font-weight:400;line-height:1.4;color:#e4e2cc}
 .ap .sec{padding:10px 0 18px}
+.ap .none{margin:10px 0 4px}
 .ap .rd{display:grid;grid-template-rows:200px auto auto;align-content:start;justify-items:center;gap:2px;padding:0 0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px;min-width:0}
 .ap .rd svg{display:block;align-self:end;width:100%;height:200px;border-bottom:6px solid var(--odd)}
 .ap .rd b{font-size:22px;font-weight:700;color:var(--yel);font-variant-numeric:tabular-nums;margin-top:8px}
@@ -240,8 +241,8 @@
 <div><dt>.303</dt><dd>.303 British.</dd></div>
 <div><dt>7.5x54 French</dt><dd>The MAS cartridge, not 7.5x55 Swiss.</dd></div>
 <div><dt>.22 LR</dt><dd>Fits many rifles and pistols, but is listed once, under Rifle. Shot shells and defense loads are left out.</dd></div>
-<div><dt>00 Buckshot</dt><dd>12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. Other sizes, such as #1 and #4, are left out.</dd></div>
-<div><dt>Rio RDL288</dt><dd>Sold as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</dd></div>
+<div><dt>00 Buckshot</dt><dd>12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. #1 and #4 buckshot are under those shot sizes.</dd></div>
+<div><dt>#1 to #10 shot</dt><dd>12 gauge only. A smaller number means larger pellets. Each size is split by metal, because prices differ: lead, steel, bismuth or blend, and tungsten. #1 and #4 buckshot have their own group, since those pellets are far larger than #1 and #4 birdshot. Half sizes, such as #7-1/2, and boxes of mixed sizes are left out. When a title does not name the metal, it is judged from the product line, so check the listing where only steel or other non-toxic shot is allowed.</dd></div>
 </dl>
 </div></details>
 <details class="info"><summary><b>Stores and updates</b><span>19 stores, read nightly</span></summary>
@@ -264,7 +265,7 @@
 <h2 id="targets">Target prices</h2>
 <p>Set the most you want to pay per round, before shipping. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
 <form id="tForm" class="ctl">
-<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label>
+<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
 <label class="fld">Grade<select id="tGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Price per round, $<input id="tPrice" class="in num" type="number" inputmode="decimal" min="0.01" max="20" step="0.001" required></label>
 <button id="tSave" class="btn" type="submit">Save target</button>
@@ -280,7 +281,7 @@
 <h2 id="calc">What will it cost?</h2>
 <p>Enter how many rounds you need. The list ranks in-stock listings by the total you would pay, buying whole packs.</p>
 <div class="ctl">
-<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label>
+<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label>
 <label class="fld">Grade<select id="cGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Rounds needed<input id="cRounds" class="in num" type="number" inputmode="numeric" min="1" max="100000" step="1" value="1000"></label>
 <label class="fld">Shipping per order, $<input id="cShipping" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" placeholder="Automatic"></label>
@@ -295,7 +296,7 @@
 <div class="w">
 <h2 id="hist">Lowest price per round over time</h2>
 <p>These are store prices before shipping.</p>
-<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label></div>
+<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.223 Rem</option><option>.224 Valkyrie</option><option>.243 Win</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.30-30</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>.38 Special</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>#1 Shot</option><option>#2 Shot</option><option>#3 Shot</option><option>#4 Shot</option><option>#5 Shot</option><option>#6 Shot</option><option>#7 Shot</option><option>#8 Shot</option><option>#9 Shot</option><option>#10 Shot</option></optgroup></select></label></div>
 <div class="lg" data-draw="hlegend"></div>
 <div id="hchart" class="hist" data-draw="hchart" data-source="trend"></div>
 <h2 id="changes">Change since the previous update</h2>
@@ -313,11 +314,12 @@ D.listings=[];D.history=[];lists();
 const load=async()=>{try{const r=await fetch('data/board.json',{cache:'no-cache'});if(!r.ok)throw 0;S=await r.json();D.listings=S.rows;D.history=S.days.map(d=>({id:d.date,...d}));calc();status='ok'}catch{if(!S)status='error'}runAll()};
 const dash={calc(id,o){C[id]=o;D[id]=o.fn(...o.inputs.map(i=>D[i]))},data:id=>({status:id==='saved'||id==='targets'?'ok':status,data:D[id]}),draw(n,f){if(f)F[n]=f;run(n)},setLink(v){history.replaceState(null,'','#'+v)}};
 const claude={use:async k=>k==='user'?{id:()=>'me'}:{doc:p=>{const a=p.split('/'),id=a.pop(),kind=a.pop(),w=row=>{const l=mineOf(kind);if(row)l[id]=row;else delete l[id];localStorage.setItem('ammo-'+kind,JSON.stringify(l));lists();runAll()};return{set:async x=>w(x),delete:async()=>w(null)}}}};
-const GUNS=[['Rifle',['5.56 NATO','.223 Rem','.224 Valkyrie','.243 Win','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.30-30','.303 British','8mm Mauser','7.5x54 French','300 BLK','.22 LR']],['Pistol',['45 ACP','40 S&W','9mm','.38 Special']],['Shotgun',['00 Buckshot','Rio RDL288']]],ORDER=GUNS.flatMap(g=>g[1]),ONE={'Rio RDL288':'Dove load','00 Buckshot':'Buckshot','.243 Win':'Hunting load','.30-30':'Hunting load'};
-const GRADES=['Match grade','Range grade','Hunting load','Dove load','Buckshot'];
+const SHOT=[1,2,3,4,5,6,7,8,9,10].map(n=>'#'+n+' Shot');
+const GUNS=[['Rifle',['5.56 NATO','.223 Rem','.224 Valkyrie','.243 Win','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.30-30','.303 British','8mm Mauser','7.5x54 French','300 BLK','.22 LR']],['Pistol',['45 ACP','40 S&W','9mm','.38 Special']],['Shotgun',['00 Buckshot',...SHOT]]],ORDER=GUNS.flatMap(g=>g[1]),SOLO=k=>ONE[k]&&!SHOT.includes(k),ONE={'00 Buckshot':'Buckshot','.243 Win':'Hunting load','.30-30':'Hunting load',...Object.fromEntries(SHOT.map(k=>[k,'Any shot']))};
+const GRADES=['Match grade','Range grade','Hunting load','Lead shot','Steel shot','Bismuth or blend','Tungsten shot','Buckshot'];
 const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['rounds','Rounds',1],['price','Price',1],['','Shipping',1],['total','Total',1],['stock','Stock shown'],['note','Notes']];
 // Shipping. SGAmmo, Centerfire, Sportsman's, AE Ammo, Cane Creek and Graf's (from $99) publish their rules, and some listings ship free; for the rest it is estimated from weight (pounds per round, packed).
-const LB={'5.56 NATO':.028,'.223 Rem':.028,'.243 Win':.05,'.30-30':.053,'.224 Valkyrie':.036,'6.5 Creedmoor':.052,'6.5 Grendel':.041,'7.62x39':.038,'7.62x51 NATO':.055,'.308 Win':.055,'.30-06':.061,'.303 British':.061,'8mm Mauser':.062,'7.5x54 French':.055,'300 BLK':.036,'.22 LR':.0078,'45 ACP':.048,'40 S&W':.038,'9mm':.028,'.38 Special':.037,'00 Buckshot':.105,'Rio RDL288':.09};
+const LB={'5.56 NATO':.028,'.223 Rem':.028,'.243 Win':.05,'.30-30':.053,'.224 Valkyrie':.036,'6.5 Creedmoor':.052,'6.5 Grendel':.041,'7.62x39':.038,'7.62x51 NATO':.055,'.308 Win':.055,'.30-06':.061,'.303 British':.061,'8mm Mauser':.062,'7.5x54 French':.055,'300 BLK':.036,'.22 LR':.0078,'45 ACP':.048,'40 S&W':.038,'9mm':.028,'.38 Special':.037,'00 Buckshot':.105,...Object.fromEntries(SHOT.map(k=>[k,.1]))};
 const shipping=(o,k)=>{const sum=o.price*k,n=o.rounds*k,est=Math.round(12+.45*n*(LB[o.ammo]||.05));
  if(o.store==='SGAmmo'&&sum>=200||/free shipping/i.test(o.note))return{cost:0,exact:true};
  if(o.store==='Centerfire Systems')return n<499?{cost:19.99,exact:true}:o.rounds>=250?{cost:19.99*k,exact:true}:{cost:Math.max(19.99,est),exact:false};
@@ -336,6 +338,7 @@ const usd=v=>'$'+v.toFixed(2),safe=u=>/^https:\/\//.test(u)?u:null;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(u,x)=>{const a=E('a','',x);if(safe(u)){a.href=u;a.target='_blank';a.rel='noopener'}return a};
 const col=g=>(g==='Match grade'?'#cc5c20':'#2a80b2'),open=new Set();
+const METAL={'Lead shot':'#338ced','Steel shot':'#e76624','Bismuth or blend':'#00a888','Tungsten shot':'#d28e05','Buckshot':'#e24d8b'},hcol=g=>SHOT.includes(hA())?METAL[g]:col(g);
 const key=g=>{const k=E('i','key'+(g==='Match grade'?' sq':''));k.style.setProperty('--c',col(g));return k};
 let brand='',F$='shipped';
 const live=()=>{const O=dash.data('offers');return O.status==='ok'?O.data.filter(o=>o.checked==='live'):[]};
@@ -441,12 +444,13 @@ dash.draw('groups',el=>{
    if(!G.length){if(g==='Match grade'&&!ONE[k]&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
    const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round${M[k+'|'+g]?', average '+usd(M[k+'|'+g]):''}`));p.append(h,table(G,M));if(g==='Match grade')p.append(ballistics(k,G))}
   sec.append(r,p)});
+ if(!Q.length&&!brand)for(const[g,ks]of GUNS){const no=ks.filter(k=>!A.some(o=>o.ammo===k)),x=out.find(e=>e.id==='sec-'+g);if(no.length&&x)x.append(E('p','mut none','None in stock at the stores checked: '+no.join(', ')+'.'))}
  if(!out.length)out.push(E('p','mut','No listing matches. Clear the search or brand, or choose "Include unchecked prices" to see older ones.'));
  for(const q of out.filter(x=>x.matches('.sec'))){const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t)+(t===max&&top>max?'+':''));x.style.left=pc(t);as.append(x)}
   ax.append(E('span','nm'),as,E('span','best'));q.prepend(ax)}
  keep(el,()=>el.replaceChildren(...out,tip))});
 dash.draw('lows',el=>{const N=newLows();if(!N.length){el.replaceChildren();return}const b=E('div','lows'),u=E('ul');
- for(const r of N.sort((a,b)=>a.low/a.was-b.low/b.was))u.append(E('li','',`${r.ammo}${ONE[r.ammo]?'':', '+r.grade.toLowerCase()}: ${cents(r.low)} per round at ${r.store}, was ${cents(r.was)}`));
+ for(const r of N.sort((a,b)=>a.low/a.was-b.low/b.was))u.append(E('li','',`${r.ammo}${SOLO(r.ammo)?'':', '+r.grade.toLowerCase()}: ${cents(r.low)} per round at ${r.store}, was ${cents(r.was)}`));
  b.append(E('h2','','Record lows today'),u,E('div','',`Lowest price before shipping since ${d3.utcFormat('%B %-d, %Y')(day(d3.min(N,r=>r.since)))}.`));el.replaceChildren(b)});
 const all=v=>{open.clear();if(v)for(const k of [...GUNS.map(g=>g[0]),...ORDER])open.add(k);dash.draw('groups')};
 for(const e of document.querySelectorAll('#openAll'))e.addEventListener('click',()=>all(true));
@@ -460,7 +464,7 @@ const SZ={'.223 Rem':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'.243 Win':[12,11.5,39.
 const round=k=>{
  const s=d3.create('svg').attr('viewBox','-19 -91 38 91').attr('preserveAspectRatio','xMidYMax meet').attr('aria-hidden','true'),g=s.append('g').attr('class','up');
  const P=(d,f)=>g.append('path').attr('d',d).style('fill',f),R=(x,y,w,t,f,rx=0)=>g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',t).attr('rx',rx).style('fill',f);
- if(!SZ[k]){const[c1,c2,c3]=k==='Rio RDL288'?['#b3261e','#861a14','#db5a4e']:['#3f6f8f','#294c64','#7fa9c4'];R(-10.2,-58.5,20.4,46,c1,1.2);R(3.2,-58.5,7,46,c2,1.2);R(-7.6,-57,2.2,44,c3,1);R(-10.2,-58.5,20.4,2.4,c2,1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);return s.node()}
+ if(!SZ[k]){const n=k.match(/^#(\d+)/)?.[1],[c1,c2,c3]=n?['#b3261e','#861a14','#db5a4e']:['#3f6f8f','#294c64','#7fa9c4'];R(-10.2,-58.5,20.4,46,c1,1.2);R(3.2,-58.5,7,46,c2,1.2);R(-7.6,-57,2.2,44,c3,1);R(-10.2,-58.5,20.4,2.4,c2,1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);if(n)g.append('text').attr('y',-31).attr('text-anchor','middle').style('font','700 12px var(--sten)').style('fill','#fff').text(n);return s.node()}
  const[b,sd,sy,ny,nd,cl,ol,bd]=SZ[k],pistol=ol<40,B=b/2,S2=sd/2,N=nd/2,D=bd/2,t=pistol?.52:.14,o=ol-cl;
  const nose=f=>`M${f?D*.3:-D},${-cl+1}V${-cl-o*(pistol?.15:.3)}C${f?D*.3:-D},${-cl-o*.75} ${f?D*.12:-D*t*1.9},${-ol+.6} ${f?0:-D*t},${-ol}H${D*t}C${D*t*1.9},${-ol+.6} ${D},${-cl-o*.75} ${D},${-cl-o*(pistol?.15:.3)}V${-cl+1}Z`;
  P(nose(0),'#c26a3d');P(nose(1),'#8f4523');
@@ -491,22 +495,25 @@ dash.draw('saved',el=>{
  const R=S.data.map(s=>{const x=O.data.find(o=>o.url===s.url&&o.rounds===+s.rounds),ok=x&&x.checked==='live',d=ok?x.price-s.price:0,p=E('span');p.append(link(s.url,s.product));
   return[star({...s,rounds:+s.rounds}),s.ammo,p,s.store,usd(+s.price),ok?usd(x.price):'—',!ok?(x?'Not checked':'Not in the latest update'):Math.abs(d)<.005?'No change':E('span',d<0?'met':'',(d<0?'Down ':'Up ')+usd(Math.abs(d)))]});
  keep(el,()=>el.replaceChildren(simple([['Save'],['Ammunition'],['Listing'],['Store'],['When saved',1],['Now',1],['Change']],R)))});
-for(const f of document.querySelectorAll('#tForm'))f.addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),a=g('tAmmo').value,gr=ONE[a]?'':g('tGrade').value,v=+g('tPrice').value;if(!(v>0))return;
- if(await write('targets',mine('targets').find(t=>t.ammo===a&&(t.grade||'')===gr)?.id||'t-'+a.replace(/[^a-z0-9]/gi,'')+(gr?gr[0]:'A'),{ammo:a,grade:gr,target:v}))g('tPrice').value=''});
+for(const f of document.querySelectorAll('#tForm'))f.addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),a=g('tAmmo').value,gr=SOLO(a)?'':g('tGrade').value,v=+g('tPrice').value;if(!(v>0))return;
+ if(await write('targets',mine('targets').find(t=>t.ammo===a&&(t.grade||'')===gr)?.id||'t-'+a.replace(/[^a-z0-9]/gi,'')+(gr?SHOT.includes(a)?gr.slice(0,2):gr[0]:'A'),{ammo:a,grade:gr,target:v}))g('tPrice').value=''});
+// the grade list follows the ammunition: shot sizes are split by metal
+const gradeList=(a,g)=>{const s=document.getElementById(g),v=s.value,sh=SHOT.includes(document.getElementById(a).value);s.replaceChildren(new Option('Any grade',''),...(sh?GRADES.slice(3):['Match grade','Range grade']).map(x=>new Option(x)));s.value=v;if(s.selectedIndex<0)s.value=''};
+for(const [a,g] of [['tAmmo','tGrade'],['cAmmo','cGrade']])for(const e of document.querySelectorAll('#'+a))e.addEventListener('input',()=>gradeList(a,g));
 // calculator
 dash.draw('calc',el=>{
  const O=dash.data('offers');if(O.status!=='ok'){el.replaceChildren(E('p','mut','—'));return}
  const g=i=>document.getElementById(i)?.value||'',a=g('cAmmo'),gr=g('cGrade'),n=Math.floor(+g('cRounds')),own=g('cShipping').trim(),sh=Math.max(0,+own||0),tx=Math.max(0,+g('cTax')||0);
  if(!(n>0)){el.replaceChildren(E('p','mut','Enter the number of rounds you need.'));return}
- const L=live().filter(o=>o.ammo===a&&(!gr||ONE[a]||o.grade===gr)).map(o=>{const k=Math.ceil(n/o.rounds),st=parseInt(String(o.stock).replace(/,/g,''));const q=own!==''?{cost:sh,exact:true}:shipping(o,k);return{o,k,q,got:k*o.rounds,total:k*o.price*(1+tx/100)+q.cost,short:st>0&&!/\+/.test(o.stock)&&st<k}}).sort((x,y)=>x.short-y.short||x.total-y.total).slice(0,10);
+ const L=live().filter(o=>o.ammo===a&&(!gr||SOLO(a)||o.grade===gr)).map(o=>{const k=Math.ceil(n/o.rounds),st=parseInt(String(o.stock).replace(/,/g,''));const q=own!==''?{cost:sh,exact:true}:shipping(o,k);return{o,k,q,got:k*o.rounds,total:k*o.price*(1+tx/100)+q.cost,short:st>0&&!/\+/.test(o.stock)&&st<k}}).sort((x,y)=>x.short-y.short||x.total-y.total).slice(0,10);
  if(!L.length){el.replaceChildren(E('p','mut','No in-stock listing for that grade.'));return}
  el.replaceChildren(simple([['Total',1],['Listing'],['Store'],['Packs',1],['Ammunition',1],['Shipping',1],['Rounds you get',1],['Per round, all in',1],['Stock']],L.map(({o,k,q,got,total,short},i)=>{const p=E('span');p.append(link(o.url,o.product));return[E(i?'span':'strong','',usd(total)),p,o.store,`${k} × ${o.rounds.toLocaleString('en-US')}`,usd(k*o.price),shipText(q),got.toLocaleString('en-US'),cents(total/got),short?'Only '+o.stock:o.stock]})))});
 const CF=['cAmmo','cGrade','cRounds','cShipping','cTax'];
-try{const s=JSON.parse(localStorage.getItem('ammo-calc')||'{}');for(const i of CF)if(s[i]!=null)for(const e of document.querySelectorAll('#'+i)){const w=e.value;e.value=s[i];if(e.value!==String(s[i]))e.value=w}}catch{}
+try{const s=JSON.parse(localStorage.getItem('ammo-calc')||'{}');for(const i of CF)if(s[i]!=null)for(const e of document.querySelectorAll('#'+i)){const w=e.value;e.value=s[i];if(e.value!==String(s[i]))e.value=w;if(i==='cAmmo')gradeList(i,'cGrade')}}catch{}
 for(const i of CF)for(const e of document.querySelectorAll('#'+i))e.addEventListener('input',()=>{try{localStorage.setItem('ammo-calc',JSON.stringify(Object.fromEntries(CF.map(k=>[k,document.getElementById(k)?.value]))))}catch{}dash.draw('calc')});
 // history
 const nice=s=>d3.utcFormat('%b %-d')(day(s)),hA=()=>document.querySelector('#hAmmo')?.value||ORDER[0];
-dash.draw('hlegend',el=>el.replaceChildren(...(ONE[hA()]?[ONE[hA()]]:['Match grade','Range grade']).map(g=>{const s=E('span');s.append(key(g),g);return s})));
+dash.draw('hlegend',el=>el.replaceChildren(...(SHOT.includes(hA())?GRADES.filter(g=>dash.data('trend').data.some(r=>r.ammo===hA()&&r.grade===g)):ONE[hA()]?[ONE[hA()]]:['Match grade','Range grade']).map(g=>{const s=E('span'),y=key(g);y.style.setProperty('--c',hcol(g));s.append(y,g);return s})));
 dash.draw('hchart',el=>{
  const H=dash.data('trend');if(H.status!=='ok'){el.replaceChildren(E('p','mut',H.status==='error'?'The price history could not be loaded.':'—'));return}
  const R=H.data.filter(r=>r.ammo===hA());if(!R.length){el.replaceChildren(E('p','mut','No history for this ammunition yet.'));return}
@@ -517,8 +524,8 @@ dash.draw('hchart',el=>{
  const every=Math.ceil(ds.length/Math.max(2,Math.floor((W-m.l-m.r)/70)));ds.forEach((d,i)=>{if((ds.length-1-i)%every===0)s.append('text').attr('x',x(day(d))).attr('y',HT-8).attr('text-anchor','middle').text(nice(d))});
  const tip=E('div','tip');tip.hidden=true;
  for(const g of GRADES){const G=R.filter(r=>r.grade===g);if(!G.length)continue;const sq=g==='Match grade';
-  s.append('path').attr('d',d3.line(r=>x(day(r.date)),r=>y(r.low))(G)).style('fill','none').style('stroke',col(g)).style('stroke-width',2);
-  if(ds.length<=45)for(const r of G)s.append(sq?'rect':'circle').attr(sq?'x':'cx',x(day(r.date))-(sq?4:0)).attr(sq?'y':'cy',y(r.low)-(sq?4:0)).attr(sq?'width':'r',sq?8:4.5).attr(sq?'height':'data-r',sq?8:'').style('fill',col(g))}
+  s.append('path').attr('d',d3.line(r=>x(day(r.date)),r=>y(r.low))(G)).style('fill','none').style('stroke',hcol(g)).style('stroke-width',2);
+  if(ds.length<=45)for(const r of G)s.append(sq?'rect':'circle').attr(sq?'x':'cx',x(day(r.date))-(sq?4:0)).attr(sq?'y':'cy',y(r.low)-(sq?4:0)).attr(sq?'width':'r',sq?8:4.5).attr(sq?'height':'data-r',sq?8:'').style('fill',hcol(g))}
  const move=e=>{const b=el.getBoundingClientRect(),px=e.clientX-b.left,d=ds.reduce((a,c)=>Math.abs(x(day(c))-px)<Math.abs(x(day(a))-px)?c:a);tip.replaceChildren(E('strong','',nice(d)),...R.filter(r=>r.date===d).map(r=>E('div','',`${r.grade}: ${cents(r.low)} at ${r.store}`)));tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-212,x(day(d))-105))+'px';tip.style.top='8px'};
  s.on('pointermove',move).on('pointerdown',move).on('pointerleave',()=>{tip.hidden=true});
  el.replaceChildren(s.node(),...(ds.length<2?[E('p','mut',`Tracking started ${nice(ds[0])}. Each daily update adds a point, so a trend line appears from the second day.`)]:[]),tip)});
