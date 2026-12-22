@@ -125,6 +125,13 @@
 .ap tr.ba{background:color-mix(in srgb,#3f9a45 17%,transparent);box-shadow:inset 4px 0 #3f9a45}
 .ap tr.ba td:first-child{padding-left:8px}.ap tr.ba .bl{display:block;font-size:12px;font-weight:600;color:var(--color-ok)}
 .ap .tag{display:inline-block!important;margin-top:3px;padding:1px 7px;border-radius:3px;background:var(--yel);color:#23260f!important;font-weight:700!important}
+.ap .bal{margin:12px 0 4px;border:1px solid var(--line);border-radius:4px;background:var(--color-bg)}
+.ap .bal summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;cursor:pointer;list-style:none}.ap .bal summary::-webkit-details-marker{display:none}
+.ap .bal summary::before{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.ap .bal[open] summary::before{transform:rotate(-135deg);margin-top:4px}
+.ap .bal summary:hover{background:var(--tint)}.ap .bal summary:focus-visible{outline:2px solid var(--color-fg);outline-offset:-2px}.ap .bal summary span{font-size:14px;color:var(--color-fg-muted)}
+.ap .bal>.fld{margin:4px 14px 8px;max-width:300px}.ap .bal>.fld select{min-height:44px;font-size:16px;background-color:var(--color-bg);border:1px solid var(--line);border-radius:4px}
+.ap .bal .scroll{padding:0 14px}.ap .bal td b{white-space:nowrap}.ap .bal td small{display:block;max-width:230px;font-size:12px;color:var(--color-fg-muted)}.ap .bal .scroll{margin:0 14px;padding:0}.ap .bal th:first-child,.ap .bal td:first-child{position:sticky;left:0;z-index:1;background:var(--color-bg)}@media(max-width:600px){.ap .bal td b{white-space:normal}.ap .bal td:first-child{min-width:120px;max-width:140px}}.ap .bal .rough{color:var(--color-fg-muted)}
+.ap .bal>p{margin:10px 14px 14px;font-size:13px;max-width:90ch}.ap .pan .bal tbody tr:first-child .n:nth-child(3){font-weight:400}
 .ap .lows{margin:20px 0 0;padding:14px 16px;border-radius:6px;background:var(--yel);color:#23260f}.ap .lows h2{margin:0 0 6px;font-size:22px}.ap .lows ul{margin:0;padding-left:20px;line-height:1.6}
 .ap .sw{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,#3f9a45 30%,transparent);box-shadow:inset 4px 0 #3f9a45}
 .ap .star{font-size:22px}.ap .star[aria-pressed=true]{color:#b07a00}
@@ -301,6 +308,42 @@ const table=(L,M)=>{const w=E('div','scroll'),t=E('table'),h=E('tr'),b=E('tbody'
   const st=E('td');st.append(star(o));
   r.append(st,E('td','nw',o.brand),(()=>{const c=E('td','n',cents(o[F$]));if(u)c.append(E('small','bl',u+'% below average'));return c})(),p,E('td','',o.store),E('td','n',o.rounds.toLocaleString('en-US')),E('td','n',usd(o.price)),E('td','n',shipText({cost:o.ship,exact:o.ship_exact})),E('td','n',usd(o.total)),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
  const q=E('thead');q.append(h);t.append(q,b);w.append(t);return w};
+// ballistics: published muzzle velocity and ballistic coefficient; the path is worked out with the standard G1 or G7 drag curve, sea level, 59 F
+const DRAG={G1:'0 .2629 .1 .2487 .2 .2344 .3 .2214 .4 .2104 .5 .2032 .55 .202 .6 .2034 .7 .2165 .75 .2313 .8 .2546 .825 .2706 .85 .2901 .875 .3136 .9 .3415 .925 .3734 .95 .4084 .975 .4448 1 .4805 1.025 .5136 1.05 .5427 1.075 .5677 1.1 .5883 1.15 .6191 1.2 .6393 1.25 .6518 1.3 .6589 1.4 .6625 1.5 .6573 1.6 .6474 1.7 .6347 1.8 .621 1.9 .6072 2 .5934 2.1 .5804 2.2 .5685 2.3 .5577 2.4 .5481 2.5 .5397 2.6 .5325 2.7 .5264 2.8 .5211 2.9 .5168 3 .5133 3.2 .5084 3.4 .5054',
+ G7:'0 .1198 .5 .1194 .65 .1197 .7 .1202 .75 .1215 .8 .1242 .85 .1306 .875 .1368 .9 .1464 .925 .166 .95 .2054 .975 .2993 1 .3803 1.025 .4015 1.05 .4043 1.1 .4014 1.15 .3955 1.2 .3884 1.3 .3732 1.4 .358 1.5 .344 1.6 .3315 1.7 .3209 1.8 .3117 1.9 .3042 2 .298 2.1 .2922 2.2 .2864 2.3 .2807 2.4 .2752 2.5 .2697 2.6 .2643 2.7 .2588 2.8 .2533 3 .2424'};
+for(const k in DRAG){const n=DRAG[k].split(' ').map(Number);DRAG[k]=n.filter((_,i)=>i%2===0).map((m,i)=>[m,n[2*i+1]])}
+const path=(mv,bc,model,zero,h,dists)=>{const T=DRAG[model],cd=m=>{let i=1;while(i<T.length-1&&T[i][0]<m)i++;const[a,b]=[T[i-1],T[i]];return a[1]+(b[1]-a[1])*Math.min(1,(m-a[0])/(b[0]-a[0]))};
+ let v=mv,vy=0,y=0,t=0,x=0;const at={0:{v,y:0,t:0}},end=Math.max(zero,...dists)*3,dt=.0005;
+ for(let n=1;x<end&&t<9;){const s=Math.hypot(v,vy),k=2.0862e-4*cd(s/1116.45)*s/bc;v-=k*v*dt;vy-=(k*vy+32.174)*dt;x+=v*dt;y+=vy*dt;t+=dt;while(n*75<=x){at[n*25]={v:Math.hypot(v,vy),y,t};n++}}
+ const rise=(h-at[zero].y*12)/zero;return dists.map(d=>({d,v:at[d].v,drop:at[d].y*12+rise*d-h,wind:14.667*12*(at[d].t-d*3/mv)}))};
+// [ammo, brand, bullet weight, muzzle velocity in fps, ballistic coefficient, note, title must match, G7 if true]; 0 = no published figure found
+const LOADS=[['5.56 NATO','Hornady',55,3240,.254],['5.56 NATO','Hornady',68,2960,.355],['5.56 NATO','American Quality',77,2650,0],['5.56 NATO','Black Hills',69,2875,0],['5.56 NATO','Winchester',77,2750,.372,'Coefficient listed for the same Sierra bullet'],
+['.223 Rem','Hornady',55,3240,.254],['.223 Rem','Hornady',68,2960,.355],['.223 Rem','Prvi Partizan',69,2855,.309],['.223 Rem','PMC',77,2790,.372],['.223 Rem','Fiocchi',77,2469,.372,'Velocity from a 16-inch barrel; coefficient listed for the same Sierra bullet'],['.223 Rem','Winchester',69,3000,.303,"Coefficient worked out from Winchester's velocity table"],['.223 Rem','Black Hills',75,2750,0],['.223 Rem','Black Hills',68,2850,0],
+['.224 Valkyrie','Hornady',75,3000,.395],['.224 Valkyrie','Federal',90,2700,.563],
+['6.5 Creedmoor','American Quality',140,2750,0],['6.5 Creedmoor','Hornady',140,2690,.589],['6.5 Creedmoor','Prvi Partizan',140,0,.535,'Coefficient published by Sierra for this bullet',/matchking/i],['6.5 Creedmoor','Federal',120,2900,.421],['6.5 Creedmoor','Black Hills',147,2700,.697,'Coefficient listed for the same Hornady bullet',/eld/i],['6.5 Creedmoor','Hornady',147,2695,.697,'',/eld/i],
+['6.5 Grendel','Prvi Partizan',120,2674,.403],['6.5 Grendel','Hornady',123,2580,.506,'',/eld/i],['6.5 Grendel','Federal',120,2610,.421],
+['7.62x51 NATO','IMI',168,2570,.462,'Velocity from a 22-inch barrel; coefficient published by Sierra for this bullet'],['7.62x51 NATO','Federal',175,2600,.505],['7.62x51 NATO','Winchester',175,2620,.496,'',/m118/i],['7.62x51 NATO','Swiss P',168,2641,.489],
+['.308 Win','Prvi Partizan',168,2610,.45],['.308 Win','Prvi Partizan',155,2789,.457],['.308 Win','Armscor',168,2500,0],['.308 Win','Federal',168,2650,.45,'',/centerstrike/i],['.308 Win','Federal',175,2600,.505],['.308 Win','Hornady',155,2850,.435,'',/eld/i],['.308 Win','Hornady',155,2700,.405,'',/bthp/i],['.308 Win','Winchester',168,2680,.227,'',null,1],['.308 Win','Remington',175,2600,.505,'Coefficient published by Sierra for this bullet',/matchking/i],['.308 Win','Black Hills',168,2650,0],
+['.30-06','Sellier & Bellot',168,2786,.458,"Coefficient from the maker's .308 load of this weight"],['.30-06','Federal',168,2700,.462,'Coefficient published by Sierra for this bullet',/matchking/i],['.30-06','Hornady',168,2710,.523,'',/eld/i],['.30-06','Black Hills',168,2750,0],
+['8mm Mauser','Prvi Partizan',200,2180,.509,'Stores list coefficients from .500 to .521'],['8mm Mauser','Hornady',196,2500,.525],
+['300 BLK','Prvi Partizan',125,2198,.322,'Another store lists 2,329 fps'],['300 BLK','Hornady',208,1020,.648,'Subsonic; velocity from a 16-inch barrel',/eld/i],
+['45 ACP','Winchester',230,805,0],['45 ACP','Nosler',185,980,0],['45 ACP','Federal',185,770,.072],['45 ACP','Federal',230,860,.195,"Coefficient worked out from Federal's velocity table"],
+['40 S&W','Winchester',180,1010,0],['40 S&W','Federal',180,950,0],['9mm','Winchester',115,1215,0],['9mm','Winchester',124,1140,0],
+['.22 LR','Federal',40,1200,.142,"Coefficient worked out from Federal's velocity table",/\bhv\b|719/i],['.22 LR','Wolf',40,1085,0,'',/extra/i],['.22 LR','Wolf',40,1050,0,'',/target/i],['.22 LR','Eley',42,1065,.112,'Middle of the published 1,040 to 1,090 fps range',/outlaw/i],['.22 LR','Eley',40,1063,0,'',/team/i]];
+const bOpen=new Set();let bShow='drop';
+const BM={drop:'Drop, inches',v:'Velocity, fps',e:'Energy, ft-lb',wind:'Drift in a 10 mph crosswind, inches'};
+const weight=o=>+(o.product.match(/(\d+(?:\.\d+)?) ?-?(?:gr\b|grain)/i)?.[1]||0);
+const ballistics=(k,L)=>{const gun=GUNS[1][1].includes(k),rim=k==='.22 LR',slow=k==='300 BLK',ds=gun?[25,50,75,100]:rim?[50,100,150,200]:slow?[50,100,200,300]:[100,200,300,400,500,600,800,1000],zero=gun?25:rim?50:100,h=gun?.9:1.5,seen=new Map();
+ for(const o of L){const w=weight(o),b=LOADS.find(b=>b[0]===k&&b[1]===o.brand&&b[2]===w&&(!b[6]||b[6].test(o.product))),id=b?'L'+LOADS.indexOf(b):o.brand+'|'+w;if(!seen.has(id))seen.set(id,{b,w,o})}
+ const D=E('details','bal');D.open=bOpen.has(k);const s=E('summary');s.id='bs-'+ORDER.indexOf(k);s.append(E('b','','Ballistic data'),E('span','',seen.size+(seen.size===1?' match load':' match loads')));D.append(s);
+ D.ontoggle=()=>{D.open?bOpen.add(k):bOpen.delete(k);if(D.open&&D.children.length<2)fill()};
+ const fill=()=>{const f=E('label','fld','Show'),m=E('select','dash-select');m.id='bm-'+ORDER.indexOf(k);for(const x in BM)m.append(new Option(BM[x],x));m.value=bShow;m.onchange=()=>{bShow=m.value;dash.draw('groups')};f.append(m);
+  let rough=false;const R=[...seen.values()].map(({b,w,o})=>{const n=E('span'),mv=b?.[3],bc=b?.[4],P=mv&&bc?path(mv,bc,b[7]?'G7':'G1',zero,h,ds):null;n.append(E('b','',`${o.brand}${w?' '+w+' gr':''}${/eld/i.test(o.product)?' ELD':o.brand==='Wolf'?/extra/i.test(o.product)?' Match Extra':' Match Target':''}`));const note=b?b[5]:'No published data found';if(note)n.append(E('small','',note));
+   const val=(v,q)=>bShow==='v'?Math.round(v).toLocaleString('en-US'):bShow==='e'?Math.round(w*v*v/450437).toLocaleString('en-US'):q?(Math.abs(q[bShow])<.05?'0':q[bShow].toFixed(1)):'0';
+   return[n,bc?String(bc.toFixed(3)).replace('0.','.')+(b[7]?' G7':' G1'):'—',mv?bShow==='v'||bShow==='e'?val(mv):mv.toLocaleString('en-US')+' fps':'—',...ds.map((d,i)=>{if(!P)return'—';const q=P[i],r=!gun&&!rim&&mv>1340&&q.v<1200;if(r)rough=true;return E('span',r?'rough':'',val(q.v,q)+(r?'*':''))})]});
+  D.append(f,simple([['Load'],['Ballistic coefficient',1],[bShow==='e'?'Muzzle energy':'Muzzle velocity',1],...ds.map(d=>[d+' yd',1])],R),
+   E('p','mut',`Muzzle velocity and ballistic coefficient are the published figures, as listed by the makers and stores. Values at distance are calculated from them for a ${zero}-yard zero, sights ${h} inches above the bore, at sea level and 59°F. A dash means no published figure was found.${rough?' * Near or below the speed of sound, where estimates get rough.':''} Your rifle or pistol will differ, so confirm at the range.`))};
+ if(D.open)fill();return D};
 dash.draw('groups',el=>{
  const O=dash.data('offers');
  if(O.status!=='ok'){el.replaceChildren(E('p','mut',O.status==='error'?'The listings could not be loaded.':'—'));return}
@@ -335,7 +378,7 @@ dash.draw('groups',el=>{
   z.append(v,link(b.url,b.brand+' at '+b.store));r.append(t,s,z);
   for(const g of GRADES){const G=L.filter(o=>o.grade===g);
    if(!G.length){if(g==='Match grade'&&!ONE[k]&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
-   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round${M[k+'|'+g]?', average '+usd(M[k+'|'+g]):''}`));p.append(h,table(G,M))}
+   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round${M[k+'|'+g]?', average '+usd(M[k+'|'+g]):''}`));p.append(h,table(G,M));if(g==='Match grade')p.append(ballistics(k,G))}
   sec.append(r,p)});
  if(!out.length)out.push(E('p','mut','No listing matches. Clear the search or brand, or choose "Include unchecked prices" to see older ones.'));
  for(const q of out.filter(x=>x.matches('.sec'))){const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t)+(t===max&&top>max?'+':''));x.style.left=pc(t);as.append(x)}
