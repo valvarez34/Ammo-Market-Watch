@@ -1,4 +1,4 @@
-# Ammo Price Board
+# Ammo Market Watch
 
 Lowest online price per round for 22 ammunition types, grouped by weapon type and grade, with links to each store.
 
