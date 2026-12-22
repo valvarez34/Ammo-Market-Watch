@@ -137,7 +137,16 @@
 .ap .star{font-size:22px}.ap .star[aria-pressed=true]{color:#b07a00}
 .ap .notes{background:var(--od);color:var(--paper)}
 .ap .notes .w{padding-top:30px;padding-bottom:34px}.ap .notes h2{margin:0 0 14px;color:var(--yel)}
-.ap .notes .cols{columns:2 360px;column-gap:48px}.ap .notes p{break-inside:avoid;margin:0 0 14px}.ap .notes .mut{color:#dcdac2}
+.ap .notes p{margin:0 0 14px}
+.ap .notes .lead{max-width:80ch}.ap .notes .safe{margin:18px 0;padding:16px 18px 6px;border:2px solid var(--yel);border-radius:4px}.ap .notes h3{margin:0 0 10px;font-size:17px;color:var(--paper)}
+.ap .notes ul{margin:0;padding-left:20px}.ap .notes li{margin:0 0 10px;max-width:90ch}
+.ap .info{border-top:1px solid #7d8259}.ap .info:last-child{border-bottom:1px solid #7d8259}
+.ap .info summary{display:flex;align-items:center;gap:12px;min-height:54px;cursor:pointer;list-style:none;font-size:17px}.ap .info summary::-webkit-details-marker{display:none}
+.ap .info summary::before{content:"";flex:none;width:8px;height:8px;margin:-4px 2px 0 4px;border:solid var(--yel);border-width:0 2px 2px 0;transform:rotate(45deg)}.ap .info[open] summary::before{transform:rotate(-135deg);margin-top:4px}
+.ap .info summary span{font-size:14px;color:#dcdac2}.ap .info summary:hover b{text-decoration:underline}.ap .info summary:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}
+.ap .info .ibody{padding:4px 0 14px 26px}.ap .info .ibody p{max-width:90ch}.ap .info dl{margin:0 0 8px}.ap .info dl div{display:grid;grid-template-columns:210px minmax(0,80ch);gap:4px 24px;padding:9px 0}.ap .info dt{font-weight:700}.ap .info dd{margin:0}.ap .info dt,.ap .info dd,.ap .notes li{line-height:1.5}
+.ap .notes .stores{columns:4 190px;padding:0;list-style:none;margin:0 0 10px}.ap .notes .stores li{margin:0 0 6px;break-inside:avoid}
+@media(max-width:600px){.ap .info .ibody{padding-left:0}.ap .info dl div{grid-template-columns:1fr}.ap .info summary{flex-wrap:wrap;gap:0 12px;padding:8px 0}}
 @media(max-width:640px){.ap .r{padding:10px 0}.ap .pan{margin:0 -16px;padding:4px 16px 18px}}
 @media print{.ap .hero,.ap .shelf,.ap .notes,.ap .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
@@ -180,27 +189,74 @@
 
 </div>
 <div class="notes"><div class="w"><h2 id="about">How listings are sorted</h2>
-<div class="cols">
+<p class="lead">Listings are grouped by weapon type, then ammunition, then grade. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
+<div class="safe"><h3>Check the marking on your gun first</h3>
+<ul>
+<li><strong>.223 and 5.56:</strong> they look alike, but 5.56 is loaded to higher pressure. Do not fire 5.56 in a rifle marked only .223.</li>
+<li><strong>.308 and 7.62x51:</strong> nearly the same size but not identical. Use what is marked on your rifle.</li>
+<li><strong>7.62x39 and 7.62x51:</strong> both are called "7.62mm", but they are not interchangeable. 7.62x39 is for AK-type rifles.</li>
+<li><strong>.38 Special +P:</strong> loaded to higher pressure. Use it only in a gun rated for +P.</li>
+<li><strong>Corrosive primers:</strong> most surplus 8mm and .303 has them, and those listings say so. Clean the rifle right after use.</li>
+</ul>
+</div>
+<details class="info" open><summary><b>Grades</b><span>Match, range and hunting</span></summary>
+<div class="ibody">
+<dl>
+<div><dt>Match grade</dt><dd>The store calls it match or Gold Medal ammunition, or it uses the boat-tail hollow-point or open-tip match bullets made for target shooting. A few of these, such as some Prvi Partizan loads, are not sold under a "match" name.</dd></div>
+<div><dt>Range grade</dt><dd>Practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads. .22 LR also includes the usual bulk hollow points, and .38 Special includes lead round-nose and wadcutter loads.</dd></div>
+<div><dt>Hunting load</dt><dd>Used only for .243 Winchester and .30-30, because soft points and polymer tips are nearly all that stores carry for them.</dd></div>
+<div><dt>Left out</dt><dd>Soft-point and other hunting or defense loads in every other type. For .30-06 that is most of what stores carry. Remanufactured ammunition is left out too.</dd></div>
+</dl>
+</div></details>
+<details class="info"><summary><b>Price labels</b><span>Below average and record low</span></summary>
+<div class="ibody">
+<dl>
+<div><dt>Below average</dt><dd>Highlighted in green. The listing is compared with the average price per round of in-stock listings of the same ammunition and grade on this board, when there are at least three. The average follows the "With shipping" choice.</dd></div>
+<div><dt>Record low</dt><dd>Today's lowest price, before shipping, is under every earlier day on record since January 1 of last year. Records start on December 21, 2026, and a type needs at least 7 earlier days before it can be marked.</dd></div>
+</dl>
+</div></details>
+<details class="info"><summary><b>Shipping</b><span>Published rates and estimates</span></summary>
+<div class="ibody">
+<p>Shipping is for one pack sent to the lower 48 states. Totals leave out sales tax.</p>
+<dl>
+<div><dt>SGAmmo</dt><dd>Free from $200; estimated below that</dd></div>
+<div><dt>AE Ammo</dt><dd>$17.99, free over $250</dd></div>
+<div><dt>Graf &amp; Sons</dt><dd>$12.95 from $99; estimated below that</dd></div>
+<div><dt>Cane Creek Munitions</dt><dd>$20</dd></div>
+<div><dt>Target Sports USA</dt><dd>Full cases ship free; estimated for single boxes</dd></div>
+<div><dt>Centerfire Systems</dt><dd>Published rate, from $19.99; estimated for some large orders</dd></div>
+<div><dt>Sportsman's Outdoor Superstore</dt><dd>Published rate, from $14.99 by order total; estimated from $600</dd></div>
+<div><dt>All other stores</dt><dd>Estimated from weight, $12 plus 45 cents a pound, because they only quote at checkout</dd></div>
+</dl>
+<p>Estimates are marked "about". The real quote depends on your address and can differ by several dollars or more. No separate handling fee was found on the shipping pages these stores publish.</p>
+<p>Shipping is spread over the rounds in the pack, so small boxes look expensive and bulk packs look cheap. To compare a specific quantity, use the Calculator.</p>
+</div></details>
+<details class="info"><summary><b>Notes by ammunition</b><span>What each name covers</span></summary>
+<div class="ibody">
+<dl>
+<div><dt>.223 and 5.56</dt><dd>Listed separately. A listing that names both is under 5.56 NATO.</dd></div>
+<div><dt>.308 and 7.62x51</dt><dd>Listed separately. A listing that names both is under 7.62x51 NATO.</dd></div>
+<div><dt>8mm</dt><dd>8mm Mauser (8x57 JS), not 8mm Lebel.</dd></div>
+<div><dt>.303</dt><dd>.303 British.</dd></div>
+<div><dt>7.5x54 French</dt><dd>The MAS cartridge, not 7.5x55 Swiss.</dd></div>
+<div><dt>.22 LR</dt><dd>Fits many rifles and pistols, but is listed once, under Rifle. Shot shells and defense loads are left out.</dd></div>
+<div><dt>00 Buckshot</dt><dd>12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. Other sizes, such as #1 and #4, are left out.</dd></div>
+<div><dt>Rio RDL288</dt><dd>Sold as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</dd></div>
+</dl>
+</div></details>
+<details class="info"><summary><b>Stores and updates</b><span>19 stores, read nightly</span></summary>
+<div class="ibody">
 <p>Prices are read from the store pages once a night, around 12:00am Central. They can change during the day, so check the store page before you order.</p>
-<p><strong>Shipping</strong> is for one pack sent to the lower 48 states, and the total leaves out sales tax. SGAmmo (free from $200), AE Ammo (free over $250), Graf & Sons ($12.95 from $99), Cane Creek Munitions ($20), Centerfire Systems and Sportsman's Outdoor Superstore publish their rates, and those are used. Target Sports USA ships full cases free. The other stores only quote at checkout, so their figure is an estimate from weight, $12 plus 45 cents a pound, and is marked "about". SGAmmo orders under $200 and Graf & Sons orders under $99 are estimated the same way. The real quote depends on your address and can differ by several dollars or more. No separate handling fee was found on the shipping pages these stores publish.</p>
-<p>Because shipping is spread over the rounds in the pack, small boxes look expensive and bulk packs look cheap. To compare a specific quantity, use the Calculator.</p>
-<p><strong>Match grade</strong> means the store calls it match or Gold Medal ammunition, or it uses the boat-tail hollow-point or open-tip match bullets made for target shooting. A few of these, such as some Prvi Partizan loads, are not sold under a "match" name.</p>
-<p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads. For .22 LR it also includes the usual bulk hollow points.</p>
-<p>For the other types, soft-point and other hunting or defense loads are left out. For .30-06 that is most of what stores carry. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
-<p><strong>Below average</strong> listings are highlighted in green. Each one is compared with the average price per round of the in-stock listings of the same ammunition and grade on this board, when there are at least three. The average follows the "With shipping" choice.</p>
-<p><strong>Record low</strong> means today's lowest price, before shipping, is under every earlier day on record since January 1 of last year. This board's records start on December 21, 2026, and a type needs at least 7 earlier days before it can be marked.</p>
-<p>"7.62mm" can mean two rounds that are not interchangeable, so both are here: 7.62x39 (AK-type rifles) and 7.62x51 NATO.</p>
-<p><strong>.243 Winchester and .30-30</strong> are hunting cartridges, and hunting loads such as soft points and polymer tips are nearly all that stores carry, so those are listed for them as "Hunting load".</p>
-<p>.223 Remington and 5.56 NATO look alike but 5.56 is loaded to higher pressure, so they are listed separately. A listing that names both is under 5.56 NATO. Do not fire 5.56 in a rifle marked only .223.</p>
-<p>.308 Winchester and 7.62x51 NATO have nearly the same dimensions but are not identical, so they are listed separately. A listing that names both is under 7.62x51 NATO. Use what is marked on your rifle.</p>
-<p>"8mm" here is 8mm Mauser (8x57 JS), not 8mm Lebel. Surplus 8mm usually has corrosive primers; those listings say so, and the rifle needs cleaning right after use. The same goes for surplus .303. .303 is .303 British, and 7.5x54 French is the MAS cartridge, not 7.5x55 Swiss.</p>
-<p>.22 LR fits many rifles and pistols; it is listed once, under Rifle. Shot shells and defense loads in .22 LR are left out.</p>
-<p>For .38 Special, range grade also includes lead round-nose and wadcutter practice loads. Listings marked +P are loaded to higher pressure, so use them only in a gun rated for +P.</p>
-<p>00 Buckshot is 12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. Other buckshot sizes, such as #1 and #4, are left out.</p>
-<p>Stores sell Rio SKU RDL288 as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply to it. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</p>
-<p><strong>Stores</strong> read each night: SGAmmo, BulkAmmo, AmmunitionToGo, Target Barn, Centerfire Systems, Highland Arms, Sportsman's Outdoor Superstore, Al's, AE Ammo, Freedom Munitions, AR15 Discounts, Target Sports USA, True Shot Ammo, Graf & Sons, Arrowhead Survival, Cane Creek Munitions, Classic Firearms, Ammunition Depot and Outdoor Limited. For Classic Firearms and Ammunition Depot, only the first page of each list is read, because those stores ask automated visitors not to open the others. The table keeps the lowest prices in each group, so a store shows only where it is competitive. Remanufactured ammunition is left out. The Notes column says when a price is for a full case that you choose on the store's page.</p>
-<p class="mut">Some stores refuse automated visits or could not be reached. "Include unchecked prices" adds their older prices: either from the last successful update, as the note says, or from search-engine copies that are weeks to months old. Tactical Surplus USA and Bulk Munitions, both unchecked, have mixed buyer reviews. Some states restrict online ammunition sales, and some stores won't ship to certain states.</p>
-</div></div></div>
+<ul class="stores"><li>AE Ammo</li><li>Al's</li><li>Ammunition Depot</li><li>AmmunitionToGo</li><li>AR15 Discounts</li><li>Arrowhead Survival</li><li>BulkAmmo</li><li>Cane Creek Munitions</li><li>Centerfire Systems</li><li>Classic Firearms</li><li>Freedom Munitions</li><li>Graf &amp; Sons</li><li>Highland Arms</li><li>Outdoor Limited</li><li>SGAmmo</li><li>Sportsman's Outdoor Superstore</li><li>Target Barn</li><li>Target Sports USA</li><li>True Shot Ammo</li></ul>
+<dl>
+<div><dt>Which stores show</dt><dd>Only the lowest prices in each group are kept, so a store shows only where it is competitive.</dd></div>
+<div><dt>Partial lists</dt><dd>Classic Firearms and Ammunition Depot ask automated visitors not to open every page, so only the first page of each list is read.</dd></div>
+<div><dt>Full cases</dt><dd>The Notes column says when a price is for a case that you choose on the store's page.</dd></div>
+<div><dt>Unchecked prices</dt><dd>Some stores refuse automated visits or could not be reached. "Include unchecked prices" adds their older prices: either from the last successful update, as the note says, or from search-engine copies that are weeks to months old. Tactical Surplus USA and Bulk Munitions, both unchecked, have mixed buyer reviews.</dd></div>
+<div><dt>Where they ship</dt><dd>Some states restrict online ammunition sales, and some stores won't ship to certain states.</dd></div>
+</dl>
+</div></details>
+</div></div>
 </section>
 
 <section id="watchlist" class="view" hidden>
@@ -479,7 +535,7 @@ const show=(v,link)=>{if(!VIEWS.includes(v))v='prices';for(const p of document.q
 for(const b of document.querySelectorAll('.ap .tab')){b.addEventListener('click',()=>show(b.dataset.view,true));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const T=[...document.querySelectorAll('.ap .tab')],n=T[(T.indexOf(b)+d+T.length)%T.length];show(n.dataset.view,true);n.focus()})}
 new MutationObserver(m=>{if(m.some(x=>x.target.matches('.view')))runAll()}).observe(document,{subtree:true,attributes:true,attributeFilter:['hidden']});
 const go=()=>{const v=location.hash.slice(1);if(VIEWS.includes(v))show(v)};addEventListener('hashchange',go);go();
-let was=null;let wasV='';addEventListener('beforeprint',()=>{was=was||[...open];wasV=wasV||VIEWS.find(v=>document.querySelector('#'+v+':not([hidden])'))||'prices';for(const s of document.querySelectorAll('.ap .view'))s.hidden=false;for(const n of ['targets','saved','calc','hlegend','hchart','changes'])dash.draw(n);all(true)});addEventListener('afterprint',()=>{if(!was)return;show(wasV);wasV='';const w=was;was=null;all(false);w.forEach(k=>open.add(k));dash.draw('groups')});
+let was=null;let wasV='';addEventListener('beforeprint',()=>{was=was||[...open];wasV=wasV||VIEWS.find(v=>document.querySelector('#'+v+':not([hidden])'))||'prices';for(const s of document.querySelectorAll('.ap .view'))s.hidden=false;for(const n of ['targets','saved','calc','hlegend','hchart','changes'])dash.draw(n);all(true);for(const d of document.querySelectorAll('.info:not([open])')){d.open=true;d.dataset.shut=1}});addEventListener('afterprint',()=>{if(!was)return;for(const d of document.querySelectorAll('.info[data-shut]')){d.open=false;delete d.dataset.shut}show(wasV);wasV='';const w=was;was=null;all(false);w.forEach(k=>open.add(k));dash.draw('groups')});
 load();addEventListener('storage',()=>{lists();runAll()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&Date.now()-Date.parse(S.updated)>864e5)load()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
