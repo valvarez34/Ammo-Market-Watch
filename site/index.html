@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ammo Price Board</title>
-<meta name="description" content="Lowest online price per round for 11 ammunition types, updated nightly from store pages.">
+<meta name="description" content="Lowest online price per round for rifle, pistol and shotgun ammunition, updated nightly from store pages.">
 <meta name="theme-color" content="#4a4f2c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'">
 <style>:root{color-scheme:light dark;--color-fg:#1b1c14;--color-fg-muted:#5d6050;--color-bg:#fff;--color-panel:#f4f4ee;--color-border-line:#d9dacb;--color-ok:#2c6e2f;--color-bad:#b3261e;--cds-radius:4px;--cds-surface-popover:#fff;--cds-border:#c5c7b2;--cds-shadow-popover:0 4px 16px #0003;--cds-chart-grid:#e4e5d9;--font-anthropic-sans:Roboto,system-ui,sans-serif}
@@ -34,7 +34,7 @@
 .ap .ctl{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
 .ap .ctl select{min-height:44px;font-size:16px}
 .ap .scroll{overflow-x:auto}
-.ap table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+.ap table{border-collapse:collapse;width:100%;min-width:1060px;font-size:14px}
 .ap th,.ap td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
 .ap th{color:var(--color-fg-muted);font-weight:500}
 .ap .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -83,7 +83,11 @@
 .ap .shelf{background:var(--od);color:var(--paper);overflow-x:auto}
 .ap .shelf .w{padding-top:18px;padding-bottom:16px}
 .ap .shelf p{max-width:none;margin:0 0 6px;font-size:14px;color:#dcdac2}
-.ap .line{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));min-height:266px;row-gap:18px;position:relative}
+.ap .line{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));min-height:600px;row-gap:14px;position:relative}
+.ap .gunset{display:grid;grid-column:span var(--n);grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.ap .gunset h3{grid-column:1/-1;justify-self:start;position:sticky;left:0;margin:0 0 2px;font:400 19px/1.2 var(--sten);color:var(--yel)}
+.ap h3.gun{font:400 24px/1.2 var(--sten);margin:0;padding:26px 0 8px;border-bottom:3px solid var(--od)}
+.ap .rows>h3.gun:first-child{padding-top:10px}
 .ap .rd{display:grid;grid-template-rows:200px auto auto;align-content:start;justify-items:center;gap:2px;padding:0 0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:4px;min-width:0}
 .ap .rd svg{display:block;align-self:end;width:100%;height:200px;border-bottom:6px solid var(--odd)}
 .ap .rd b{font-size:22px;font-weight:700;color:var(--yel);font-variant-numeric:tabular-nums;margin-top:8px}
@@ -91,7 +95,7 @@
 .ap .rd:hover{background:var(--odd)}.ap .rd:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .ap .rd .up{transition:transform .15s}.ap .rd:hover .up{transform:translateY(-6px)}
 @media(prefers-reduced-motion:reduce){.ap .rd .up{transition:none}}
-@media(max-width:860px){.ap .line{grid-template-columns:repeat(16,84px);width:max-content}}
+@media(max-width:1130px){.ap .line{display:flex;gap:26px;min-height:290px;width:max-content}.ap .gunset{grid-template-columns:repeat(var(--n),98px)}}
 .ap h2{font-family:var(--sten);font-weight:400;font-size:26px;line-height:1.15;margin:34px 0 8px}
 .ap .view>.w{padding-bottom:36px}.ap .view>.w>h2:first-child{margin-top:28px}
 .ap .ctl{background:var(--tint);padding:14px;border-radius:6px;margin:20px 0 4px}
@@ -123,13 +127,12 @@
 .ap .status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
 .ap .status p{margin:0;flex:1 1 200px;font-size:14px;color:#e8e6d0}
 .ap .status .btn{background:var(--yel);border-color:var(--yel);color:#23260f}.ap .status .btn:disabled{opacity:.6}
-@media(max-width:860px){.ap .line{grid-template-columns:repeat(16,98px)}}
 @media(max-width:640px){.ap .hero{padding:18px 0 14px}.ap .hero h1{font-size:34px;margin-bottom:8px}}
 </style>
 <script src="d3.min.js"></script></head><body>
 <div class="ap">
 <div class="hero"><div class="w"><h1 id="top">Ammo Price Board</h1>
-<p>Lowest price per round at <span data-draw="nstores"></span> stores, before shipping and tax.</p>
+<p>Lowest price per round at <span data-draw="nstores"></span> stores, with shipping, before tax.</p>
 <div class="status"><p id="when" role="status" data-draw="when"></p></div></div></div>
 <div class="bar"><div class="w" role="tablist" aria-label="Views">
 <button class="tab" type="button" role="tab" id="tab-prices" data-view="prices" aria-selected="true">Prices</button>
@@ -140,11 +143,13 @@
 <div class="w"><p id="unsaved" class="err" role="alert" hidden>That wasn't saved. Try again.</p></div>
 
 <section id="prices" class="view">
-<div class="shelf"><div class="w"><p>Cartridges are drawn to scale with each other; tap one to see its listings.</p>
+<div class="shelf"><div class="w"><p data-draw="shelfnote"></p>
 <div id="lineup" class="line" data-draw="lineup" data-source="offers"></div></div></div>
 <div class="w">
 <div class="ctl">
 <input id="q" class="in" type="search" placeholder="Search brand, store or load" aria-label="Search listings">
+<select id="fCost" class="dash-select" aria-label="Price shown"><option value="shipped">With shipping</option><option value="per_round">Before shipping</option></select>
+<select id="fGun" class="dash-select" aria-label="Weapon type"><option value="">All weapon types</option><option>Rifle</option><option>Pistol</option><option>Shotgun</option></select>
 <select id="fBrand" class="dash-select" data-draw="brands" data-source="offers" aria-label="Brand"></select>
 <select id="fLive" class="dash-select" aria-label="Price check"><option value="live">Live prices only</option><option value="">Include unchecked prices</option></select>
 <button id="openAll" class="btn" type="button">Expand all</button>
@@ -159,12 +164,16 @@
 <div class="notes"><div class="w"><h2 id="about">How listings are sorted</h2>
 <div class="cols">
 <p>Prices are read from the store pages once a night, around 12:00am Central. They can change during the day, so check the store page before you order.</p>
+<p><strong>Shipping</strong> is for one pack sent to the lower 48 states, and the total leaves out sales tax. SGAmmo (free from $200), Centerfire Systems and Sportsman's Outdoor Superstore publish their rates, and those are used. The other stores only quote at checkout, so their figure is an estimate from weight, $12 plus 45 cents a pound, and is marked "about". SGAmmo orders under $200 are estimated the same way. The real quote depends on your address and can differ by several dollars or more. No separate handling fee was found on the shipping pages these stores publish.</p>
+<p>Because shipping is spread over the rounds in the pack, small boxes look expensive and bulk packs look cheap. To compare a specific quantity, use the Calculator.</p>
 <p><strong>Match grade</strong> means the store calls it match or Gold Medal ammunition, or it uses the boat-tail hollow-point or open-tip match bullets made for target shooting. A few of these, such as some Prvi Partizan loads, are not sold under a "match" name.</p>
-<p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads.</p>
+<p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads. For .22 LR it also includes the usual bulk hollow points.</p>
 <p>Soft-point and other hunting or defense loads are left out. For .30-06 that is most of what stores carry. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
 <p>"7.62mm" can mean two rounds that are not interchangeable, so both are here: 7.62x39 (AK-type rifles) and 7.62x51 NATO.</p>
 <p>.308 Winchester and 7.62x51 NATO have nearly the same dimensions but are not identical, so they are listed separately. A listing that names both is under 7.62x51 NATO. Use what is marked on your rifle.</p>
 <p>"8mm" here is 8mm Mauser (8x57 JS), not 8mm Lebel. Surplus 8mm usually has corrosive primers; those listings say so, and the rifle needs cleaning right after use. .303 is .303 British, and 7.5x54 French is the MAS cartridge, not 7.5x55 Swiss.</p>
+<p>.22 LR fits many rifles and pistols; it is listed once, under Rifle. Shot shells and defense loads in .22 LR are left out.</p>
+<p>00 Buckshot is 12 gauge only, in all shell lengths and pellet counts, so check the listing for 2-3/4 or 3 inch. Other buckshot sizes, such as #1 and #4, are left out.</p>
 <p>Stores sell Rio SKU RDL288 as a "Dove Load": 12 gauge, 2-3/4 inch, 1 oz of #8 shot at 1,250 fps, 25 shells a box. Match and range grades do not apply to it. Rio's line actually named "High Velocity" is a different SKU, such as SG328 (1-1/8 oz).</p>
 <p class="mut">Some stores refuse automated visits or could not be reached. "Include unchecked prices" adds their older prices: either from the last successful update, as the note says, or from search-engine copies that are weeks to months old. Tactical Surplus USA and Bulk Munitions, both unchecked, have mixed buyer reviews. Some states restrict online ammunition sales, and some stores won't ship to certain states.</p>
 </div></div></div>
@@ -173,9 +182,9 @@
 <section id="watchlist" class="view" hidden>
 <div class="w">
 <h2 id="targets">Target prices</h2>
-<p>Set the most you want to pay per round. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
+<p>Set the most you want to pay per round, before shipping. This page marks the ones that are met whenever you open it. Targets and saved listings are kept in this browser only.</p>
 <form id="tForm" class="ctl">
-<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Ammunition<select id="tAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label>
 <label class="fld">Grade<select id="tGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Price per round, $<input id="tPrice" class="in num" type="number" inputmode="decimal" min="0.01" max="20" step="0.001" required></label>
 <button id="tSave" class="btn" type="submit">Save target</button>
@@ -191,21 +200,22 @@
 <h2 id="calc">What will it cost?</h2>
 <p>Enter how many rounds you need. The list ranks in-stock listings by the total you would pay, buying whole packs.</p>
 <div class="ctl">
-<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label>
+<label class="fld">Ammunition<select id="cAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label>
 <label class="fld">Grade<select id="cGrade" class="dash-select"><option value="">Any grade</option><option>Match grade</option><option>Range grade</option></select></label>
 <label class="fld">Rounds needed<input id="cRounds" class="in num" type="number" inputmode="numeric" min="1" max="100000" step="1" value="1000"></label>
-<label class="fld">Shipping per order, $<input id="cShip" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="0"></label>
+<label class="fld">Shipping per order, $<input id="cShipping" class="in num" type="number" inputmode="decimal" min="0" max="1000" step="0.01" placeholder="Automatic"></label>
 <label class="fld">Sales tax, %<input id="cTax" class="in num" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="0"></label>
 </div>
 <div data-draw="calc"></div>
-<p class="mut">Stores charge different shipping, and some ship free above a set amount, so enter what the store quotes you. Tax is applied to the ammunition, not the shipping. Quantity discounts are not included. A low stock count may not cover your order.</p>
+<p class="mut">Shipping is worked out for the whole order; "about" marks an estimate. If a store has quoted you a figure, enter it and it is used for every store. Tax is applied to the ammunition, not the shipping. Quantity discounts are not included. A low stock count may not cover your order.</p>
 </div>
 </section>
 
 <section id="history" class="view" hidden>
 <div class="w">
 <h2 id="hist">Lowest price per round over time</h2>
-<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option><option>Rio RDL288</option></select></label></div>
+<p>These are store prices before shipping.</p>
+<div class="ctl"><label class="fld">Ammunition<select id="hAmmo" class="dash-select"><optgroup label="Rifle"><option>5.56 NATO</option><option>.224 Valkyrie</option><option>6.5 Creedmoor</option><option>6.5 Grendel</option><option>7.62x39</option><option>7.62x51 NATO</option><option>.308 Win</option><option>.30-06</option><option>.303 British</option><option>8mm Mauser</option><option>7.5x54 French</option><option>300 BLK</option><option>.22 LR</option></optgroup><optgroup label="Pistol"><option>45 ACP</option><option>40 S&amp;W</option><option>9mm</option></optgroup><optgroup label="Shotgun"><option>00 Buckshot</option><option>Rio RDL288</option></optgroup></select></label></div>
 <div class="lg" data-draw="hlegend"></div>
 <div id="hchart" class="hist" data-draw="hchart" data-source="trend"></div>
 <h2 id="changes">Change since the previous update</h2>
@@ -223,17 +233,25 @@ D.listings=[];D.history=[];lists();
 const load=async()=>{try{const r=await fetch('data/board.json',{cache:'no-cache'});if(!r.ok)throw 0;S=await r.json();D.listings=S.rows;D.history=S.days.map(d=>({id:d.date,...d}));calc();status='ok'}catch{if(!S)status='error'}runAll()};
 const dash={calc(id,o){C[id]=o;D[id]=o.fn(...o.inputs.map(i=>D[i]))},data:id=>({status:id==='saved'||id==='targets'?'ok':status,data:D[id]}),draw(n,f){if(f)F[n]=f;run(n)},setLink(v){history.replaceState(null,'','#'+v)}};
 const claude={use:async k=>k==='user'?{id:()=>'me'}:{doc:p=>{const a=p.split('/'),id=a.pop(),kind=a.pop(),w=row=>{const l=mineOf(kind);if(row)l[id]=row;else delete l[id];localStorage.setItem('ammo-'+kind,JSON.stringify(l));lists();runAll()};return{set:async x=>w(x),delete:async()=>w(null)}}}};
-const ORDER=['5.56 NATO','.224 Valkyrie','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.303 British','8mm Mauser','7.5x54 French','300 BLK','45 ACP','40 S&W','9mm','Rio RDL288'];
-const GRADES=['Match grade','Range grade','Dove load'];
-const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['price','Price',1],['rounds','Rounds',1],['stock','Stock shown'],['note','Notes']];
-dash.calc('offers',{inputs:['listings'],title:'Price per round',description:'Listed price divided by rounds in the pack.',
- fn:(listings)=>listings.map(r=>({...r,price:+r.price,rounds:+r.rounds,per_round:Math.round(1e4*r.price/r.rounds)/1e4}))});
+const GUNS=[['Rifle',['5.56 NATO','.224 Valkyrie','6.5 Creedmoor','6.5 Grendel','7.62x39','7.62x51 NATO','.308 Win','.30-06','.303 British','8mm Mauser','7.5x54 French','300 BLK','.22 LR']],['Pistol',['45 ACP','40 S&W','9mm']],['Shotgun',['00 Buckshot','Rio RDL288']]],ORDER=GUNS.flatMap(g=>g[1]),ONE={'Rio RDL288':'Dove load','00 Buckshot':'Buckshot'};
+const GRADES=['Match grade','Range grade','Dove load','Buckshot'];
+const COLS=[['','Save'],['brand','Brand'],['per_round','Per round',1],['product','Listing'],['store','Store'],['rounds','Rounds',1],['price','Price',1],['','Shipping',1],['total','Total',1],['stock','Stock shown'],['note','Notes']];
+// Shipping. SGAmmo, Centerfire and Sportsman's publish their rules; for the rest it is estimated from weight (pounds per round, packed).
+const LB={'5.56 NATO':.028,'.224 Valkyrie':.036,'6.5 Creedmoor':.052,'6.5 Grendel':.041,'7.62x39':.038,'7.62x51 NATO':.055,'.308 Win':.055,'.30-06':.061,'.303 British':.061,'8mm Mauser':.062,'7.5x54 French':.055,'300 BLK':.036,'.22 LR':.0078,'45 ACP':.048,'40 S&W':.038,'9mm':.028,'00 Buckshot':.105,'Rio RDL288':.09};
+const shipping=(o,k)=>{const sum=o.price*k,n=o.rounds*k,est=Math.round(12+.45*n*(LB[o.ammo]||.05));
+ if(o.store==='SGAmmo'&&sum>=200)return{cost:0,exact:true};
+ if(o.store==='Centerfire Systems')return n<499?{cost:19.99,exact:true}:o.rounds>=250?{cost:19.99*k,exact:true}:{cost:Math.max(19.99,est),exact:false};
+ if(o.store==="Sportsman's Outdoor Superstore"){const t=[[149.99,14.99],[300,19.99],[389.99,24.99],[499.99,34.99],[599.99,39.99]].find(t=>sum<=t[0]);return t?{cost:t[1],exact:true}:{cost:Math.max(39.99,est),exact:false}}
+ return{cost:est,exact:false}};
+const shipText=q=>q.cost===0?'Free':q.exact?'$'+q.cost.toFixed(2):'about $'+q.cost.toFixed(0);
+dash.calc('offers',{inputs:['listings'],title:'Price per round',description:'Listed price divided by rounds in the pack; shipped adds published or estimated shipping for one pack.',
+ fn:(listings)=>listings.map(r=>{const o={...r,price:+r.price,rounds:+r.rounds},q=shipping(o,1),total=Math.round(100*(o.price+q.cost))/100;return{...o,per_round:Math.round(1e4*o.price/o.rounds)/1e4,ship:q.cost,ship_exact:q.exact,total,shipped:Math.round(1e4*total/o.rounds)/1e4}})});
 const usd=v=>'$'+v.toFixed(2),safe=u=>/^https:\/\//.test(u)?u:null;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(u,x)=>{const a=E('a','',x);if(safe(u)){a.href=u;a.target='_blank';a.rel='noopener'}return a};
 const col=g=>(g==='Match grade'?'#cc5c20':'#2a80b2'),open=new Set(['5.56 NATO']);
 const key=g=>{const k=E('i','key'+(g==='Match grade'?' sq':''));k.style.setProperty('--c',col(g));return k};
-let brand='';
+let brand='',gun='',F$='shipped';
 const live=()=>{const O=dash.data('offers');return O.status==='ok'?O.data.filter(o=>o.checked==='live'):[]};
 dash.draw('nstores',el=>{const L=live();el.textContent=L.length?new Set(L.map(o=>o.store)).size:'—'});
 dash.draw('unused',el=>{const d=live().map(o=>o.read_on).filter(Boolean).sort().pop();el.textContent=d?d3.utcFormat('%B %-d, %Y')(new Date(d+'T00:00:00Z')):'—'});
@@ -241,7 +259,7 @@ dash.draw('brands',el=>{
  const O=dash.data('offers');if(O.status!=='ok')return;
  el.replaceChildren(new Option('All brands',''),...[...new Set(O.data.map(o=>o.brand))].sort().map(b=>new Option(b)));
  el.value=brand;el.onchange=()=>{brand=el.value;dash.draw('groups')}});
-dash.draw('legend',el=>el.replaceChildren(...[['Match grade','Match grade'],['Range grade','Range grade (and Rio dove load)']].map(([g,t])=>{const s=E('span');s.append(key(g),t);return s}),E('span','mut','Each mark is one listing; the larger one is the lowest. Click a mark to open its store page.')));
+dash.draw('legend',el=>el.replaceChildren(...[['Match grade','Match grade'],['Range grade','Range grade (and shotgun loads)']].map(([g,t])=>{const s=E('span');s.append(key(g),t);return s}),E('span','mut','Each mark is one listing; the larger one is the lowest. Click a mark to open its store page.')));
 const lkey=o=>{let a=5381,b=52711;for(const c of o.url+'|'+o.rounds){const n=c.charCodeAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return 's'+a.toString(36)+b.toString(36)};
 const mine=id=>{const S=dash.data(id);return S.status==='ok'?S.data:[]};
 const write=async(sub,id,row)=>{let bad=false;try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const d=db.doc(`data/users/${await user.id()}/ammo/${sub}/${id}`);await(row?d.set(row):d.delete())}catch{bad=true}
@@ -249,24 +267,26 @@ const write=async(sub,id,row)=>{let bad=false;try{const[db,user]=await Promise.a
 const star=o=>{const k=lkey(o),on=mine('saved').some(s=>s.id===k),b=E('button','star',on?'★':'☆');b.type='button';b.id='st-'+k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove from saved: ':'Save: ')+o.product);
  b.onclick=()=>write('saved',k,on?null:{url:o.url,rounds:o.rounds,ammo:o.ammo,grade:o.grade,brand:o.brand,product:o.product,store:o.store,price:o.price,saved_on:o.read_on||''});return b};
 const keep=(el,fn)=>{const a=document.activeElement,i=el.contains(a)?a.id:'';fn();if(i)document.getElementById(i)?.focus({preventScroll:true})};
-const lowest=(ammo,grade)=>live().filter(o=>o.ammo===ammo&&(!grade||o.grade===grade)).sort((a,b)=>a.per_round-b.per_round)[0];
+const lowest=(ammo,grade,f='per_round')=>live().filter(o=>o.ammo===ammo&&(!grade||o.grade===grade)).sort((a,b)=>a[f]-b[f])[0];
 const cents=v=>v<1?'$'+v.toFixed(3):usd(v);
 const simple=(heads,rows)=>{const w=E('div','scroll'),t=E('table','sm'),h=E('tr'),b=E('tbody'),q=E('thead');for(const[n,r]of heads)h.append(E('th',r?'n':'',n));q.append(h);for(const R of rows){const r=E('tr');R.forEach((c,i)=>{const d=E('td',heads[i][1]?'n':'');d.append(c);r.append(d)});b.append(r)}t.append(q,b);w.append(t);return w};
 const table=L=>{const w=E('div','scroll'),t=E('table'),h=E('tr'),b=E('tbody');t.dataset.source='offers';t.dataset.rowKey='id';
- for(const[f,n,r]of COLS){const c=E('th',r?'n':'',n);if(f)c.dataset.field=f;h.append(c)}
+ for(const[f,n,r]of COLS){const pr=f==='per_round',c=E('th',r?'n':'',pr&&F$==='shipped'?'Per round, shipped':n);if(f)c.dataset.field=pr?F$:f;h.append(c)}
  for(const o of L){const r=E('tr'),p=E('td');r.dataset.key=o.id;p.append(link(o.url,o.product));
   const st=E('td');st.append(star(o));
-  r.append(st,E('td','nw',o.brand),E('td','n',o.per_round<1?'$'+o.per_round.toFixed(3):usd(o.per_round)),p,E('td','',o.store),E('td','n',usd(o.price)),E('td','n',o.rounds.toLocaleString('en-US')),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
+  r.append(st,E('td','nw',o.brand),E('td','n',cents(o[F$])),p,E('td','',o.store),E('td','n',o.rounds.toLocaleString('en-US')),E('td','n',usd(o.price)),E('td','n',shipText({cost:o.ship,exact:o.ship_exact})),E('td','n',usd(o.total)),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
  const q=E('thead');q.append(h);t.append(q,b);w.append(t);return w};
 dash.draw('groups',el=>{
  const O=dash.data('offers');
  if(O.status!=='ok'){el.replaceChildren(E('p','mut',O.status==='error'?'The listings could not be loaded.':'—'));return}
  const l=document.querySelector('#fLive')?.value??'live',Q=(document.querySelector('#q')?.value||'').toLowerCase().split(/\s+/).filter(Boolean),T=mine('targets');
- const A=O.data.filter(o=>(!brand||o.brand===brand)&&(!l||o.checked===l)&&Q.every(w=>`${o.ammo} ${o.brand} ${o.product} ${o.store} ${o.grade}`.toLowerCase().includes(w))).sort((a,b)=>a.per_round-b.per_round);
- const max=Math.ceil(Math.max(...O.data.map(o=>o.per_round))*4)/4,pc=v=>v/max*100+'%';
- const tip=E('div','tip');tip.hidden=true;const out=[];
+ const A=O.data.filter(o=>(!brand||o.brand===brand)&&(!l||o.checked===l)&&Q.every(w=>`${o.ammo} ${o.brand} ${o.product} ${o.store} ${o.grade}`.toLowerCase().includes(w))).sort((a,b)=>a[F$]-b[F$]);
+ const top=Math.ceil(Math.max(...O.data.map(o=>o[F$]))*4)/4,max=Math.min(3,top),pc=v=>Math.min(v,max)/max*100+'%';
+ const tip=E('div','tip');tip.hidden=true;const out=[];let head='';
  ORDER.forEach((k,i)=>{
+  const G0=GUNS.find(g=>g[1].includes(k))[0];if(gun&&G0!==gun)return;
   const L=A.filter(o=>o.ammo===k);if(!L.length)return;
+  if(G0!==head){head=G0;out.push(E('h3','gun',G0))}
   const b=L.find(o=>o.checked==='live')||L[0],r=E('div','r'),s=E('div','st'),z=E('div','best'),t=E('button','tg'),nm=E('span'),p=E('div','pan');
   p.id='g'+i;t.id='t'+i;t.type='button';t.setAttribute('aria-controls',p.id);
   nm.append(E('b','',k),E('small','',L.length+(L.length===1?' listing':' listings')));t.append(nm);
@@ -274,34 +294,37 @@ dash.draw('groups',el=>{
   const set=(v,q)=>{if(!q)v?open.add(k):open.delete(k);p.hidden=!v;t.setAttribute('aria-expanded',v)};set(Q.length?true:open.has(k),1);p._set=set;
   r.onclick=e=>{if(!e.target.closest('a'))set(p.hidden)};
   for(const o of L){
-   const d=E('a','d'+(o.id===b.id?' lo':'')+(o.grade==='Match grade'?' sq':''));d.style.left=pc(o.per_round);d.style.setProperty('--c',col(o.grade));
+   const d=E('a','d'+(o.id===b.id?' lo':'')+(o.grade==='Match grade'?' sq':''));d.style.left=pc(o[F$]);d.style.setProperty('--c',col(o.grade));
    if(safe(o.url)){d.href=o.url;d.target='_blank';d.rel='noopener'}
-   d.setAttribute('aria-label',`${k}, ${o.brand}, ${o.grade}, ${o.store}, ${usd(o.per_round)} per round`);
+   d.setAttribute('aria-label',`${k}, ${o.brand}, ${o.grade}, ${o.store}, ${usd(o[F$])} per round`);
    d.tabIndex=-1;
-   d.onmouseenter=()=>{tip.replaceChildren(E('strong','',usd(o.per_round)+' per round'),E('div','',`${o.brand}, ${o.grade.toLowerCase()}`),E('div','',o.product),E('div','',`${o.store}, ${usd(o.price)} for ${o.rounds.toLocaleString('en-US')}`));tip.hidden=false;
+   d.onmouseenter=()=>{tip.replaceChildren(E('strong','',cents(o[F$])+' per round'+(F$==='shipped'?', shipped':'')),E('div','',`${o.brand}, ${o.grade.toLowerCase()}`),E('div','',o.product),E('div','',`${o.store}, ${usd(o.price)} for ${o.rounds.toLocaleString('en-US')}`),E('div','','Shipping: '+shipText({cost:o.ship,exact:o.ship_exact})+`, total ${usd(o.total)}`));tip.hidden=false;
     const q=el.getBoundingClientRect(),g=d.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(q.width-212,g.left-q.left-90))+'px';
     const y=g.bottom-q.top+4;tip.style.top=(y+tip.offsetHeight>q.height?g.top-q.top-tip.offsetHeight-4:y)+'px'};
    d.onmouseleave=()=>{tip.hidden=true};s.append(d)}
-  const v=E('b','',usd(b.per_round));v.dataset.source='offers';v.dataset.field='per_round';v.dataset.where='id='+b.id;
+  const v=E('b','',usd(b[F$]));v.dataset.source='offers';v.dataset.field=F$;v.dataset.where='id='+b.id;
   z.append(v,link(b.url,b.brand+' at '+b.store));r.append(t,s,z);
   for(const g of GRADES){const G=L.filter(o=>o.grade===g);
-   if(!G.length){if(g==='Match grade'&&k!=='Rio RDL288'&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
-   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0].per_round)} per round`));p.append(h,table(G))}
+   if(!G.length){if(g==='Match grade'&&!ONE[k]&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
+   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round`));p.append(h,table(G))}
   out.push(r,p)});
  if(!out.length)out.push(E('p','mut','No listing matches. Clear the search or brand, or choose "Include unchecked prices" to see older ones.'));
- const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t));x.style.left=pc(t);as.append(x)}
- ax.append(E('span','nm'),as,E('span','best'));keep(el,()=>el.replaceChildren(ax,...out,tip))});
+ const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t)+(t===max&&top>max?'+':''));x.style.left=pc(t);as.append(x)}
+ ax.append(E('span','nm'),as,E('span','best'));keep(el,()=>el.replaceChildren(...(out.length&&out[0].matches('.gun')?[out.shift()]:[]),ax,...out,tip))});
 const all=v=>{for(const p of document.querySelectorAll('.ap .pan'))p._set?.(v);if(v)ORDER.forEach(k=>open.add(k));else open.clear()};
 for(const e of document.querySelectorAll('#openAll'))e.addEventListener('click',()=>all(true));
 for(const e of document.querySelectorAll('#closeAll'))e.addEventListener('click',()=>all(false));
 for(const e of document.querySelectorAll('#q'))e.addEventListener('input',()=>dash.draw('groups'));
 for(const e of document.querySelectorAll('#fLive'))e.addEventListener('change',()=>dash.draw('groups'));
+for(const e of document.querySelectorAll('#fGun'))e.addEventListener('change',()=>{gun=e.value;dash.draw('groups')});
+for(const e of document.querySelectorAll('#fCost'))e.addEventListener('change',()=>{F$=e.value;for(const n of ['shelfnote','lineup','groups'])dash.draw(n)});
+dash.draw('shelfnote',el=>{el.textContent=`Lowest price per round for one pack, ${F$==='shipped'?'shipping included':'before shipping'}. Cartridges are drawn to scale; tap one to see its listings.`});
 // lineup: base, shoulder, neck, case mouth, overall length and bullet diameter in mm
-const SZ={'5.56 NATO':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'.224 Valkyrie':[10.7,10.2,30.3,33.5,6.5,40.6,57.4,5.7],'6.5 Creedmoor':[12,11.7,37.9,41.7,7.5,48.8,71.8,6.7],'6.5 Grendel':[11.2,10.9,29.2,32.7,7.4,38.7,57.4,6.7],'7.62x39':[11.35,10.1,30.5,33,8.6,38.7,56,7.9],'7.62x51 NATO':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.308 Win':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.30-06':[12,11.2,49.5,53.6,8.6,63.3,84.8,7.8],'.303 British':[13.5,10.2,45.5,48.2,8.6,56.4,78.1,7.9],'8mm Mauser':[11.95,10.95,46.4,49.5,9.1,57,82,8.2],'7.5x54 French':[12.3,11.2,42.8,46,8.6,53.6,76,7.8],'300 BLK':[9.6,9.2,27.5,30,8.5,34.7,57.4,7.8],'45 ACP':[12,12,10,11,12,22.8,32.4,11.5],'40 S&W':[10.8,10.8,10,11,10.8,21.6,28.8,10.2],'9mm':[9.9,9.8,9,10,9.7,19.2,29.7,9]};
+const SZ={'.22 LR':[6.9,5.75,4,5,5.75,15.6,25.4,5.7],'5.56 NATO':[9.6,9,36.5,39.5,6.4,44.7,57.4,5.7],'.224 Valkyrie':[10.7,10.2,30.3,33.5,6.5,40.6,57.4,5.7],'6.5 Creedmoor':[12,11.7,37.9,41.7,7.5,48.8,71.8,6.7],'6.5 Grendel':[11.2,10.9,29.2,32.7,7.4,38.7,57.4,6.7],'7.62x39':[11.35,10.1,30.5,33,8.6,38.7,56,7.9],'7.62x51 NATO':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.308 Win':[12,11.5,39.6,43.5,8.8,51.2,71.1,7.8],'.30-06':[12,11.2,49.5,53.6,8.6,63.3,84.8,7.8],'.303 British':[13.5,10.2,45.5,48.2,8.6,56.4,78.1,7.9],'8mm Mauser':[11.95,10.95,46.4,49.5,9.1,57,82,8.2],'7.5x54 French':[12.3,11.2,42.8,46,8.6,53.6,76,7.8],'300 BLK':[9.6,9.2,27.5,30,8.5,34.7,57.4,7.8],'45 ACP':[12,12,10,11,12,22.8,32.4,11.5],'40 S&W':[10.8,10.8,10,11,10.8,21.6,28.8,10.2],'9mm':[9.9,9.8,9,10,9.7,19.2,29.7,9]};
 const round=k=>{
  const s=d3.create('svg').attr('viewBox','-19 -91 38 91').attr('preserveAspectRatio','xMidYMax meet').attr('aria-hidden','true'),g=s.append('g').attr('class','up');
  const P=(d,f)=>g.append('path').attr('d',d).style('fill',f),R=(x,y,w,t,f,rx=0)=>g.append('rect').attr('x',x).attr('y',y).attr('width',w).attr('height',t).attr('rx',rx).style('fill',f);
- if(k==='Rio RDL288'){R(-10.2,-58.5,20.4,46,'#b3261e',1.2);R(3.2,-58.5,7,46,'#861a14',1.2);R(-7.6,-57,2.2,44,'#db5a4e',1);R(-10.2,-58.5,20.4,2.4,'#861a14',1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);return s.node()}
+ if(ONE[k]){const[c1,c2,c3]=k==='Rio RDL288'?['#b3261e','#861a14','#db5a4e']:['#3f6f8f','#294c64','#7fa9c4'];R(-10.2,-58.5,20.4,46,c1,1.2);R(3.2,-58.5,7,46,c2,1.2);R(-7.6,-57,2.2,44,c3,1);R(-10.2,-58.5,20.4,2.4,c2,1.2);R(-10.4,-14,20.8,13,'#cf9f3f');R(3.2,-14,7.2,13,'#9a7024');R(-7.6,-14,2.4,13,'#efd083');R(-11.2,-1.8,22.4,1.8,'#b98a32',.6);return s.node()}
  const[b,sd,sy,ny,nd,cl,ol,bd]=SZ[k],pistol=ol<40,B=b/2,S2=sd/2,N=nd/2,D=bd/2,t=pistol?.52:.14,o=ol-cl;
  const nose=f=>`M${f?D*.3:-D},${-cl+1}V${-cl-o*(pistol?.15:.3)}C${f?D*.3:-D},${-cl-o*.75} ${f?D*.12:-D*t*1.9},${-ol+.6} ${f?0:-D*t},${-ol}H${D*t}C${D*t*1.9},${-ol+.6} ${D},${-cl-o*.75} ${D},${-cl-o*(pistol?.15:.3)}V${-cl+1}Z`;
  P(nose(0),'#c26a3d');P(nose(1),'#8f4523');
@@ -311,10 +334,10 @@ const round=k=>{
  return s.node()};
 dash.draw('lineup',el=>{
  if(dash.data('offers').status!=='ok'){el.replaceChildren();return}
- keep(el,()=>el.replaceChildren(...ORDER.map((k,i)=>{const o=lowest(k),b=E('button','rd');b.type='button';b.id='rd'+i;b.setAttribute('aria-label',o?`${k}, lowest ${usd(o.per_round)} per round. Show listings`:`${k}, none in stock`);
-  const v=E('b','',o?usd(o.per_round):'—');if(o){v.dataset.source='offers';v.dataset.field='per_round';v.dataset.where='id='+o.id}
+ keep(el,()=>el.replaceChildren(...GUNS.map(([gn,ks])=>{const box=E('div','gunset');box.style.setProperty('--n',ks.length);box.append(E('h3','',gn),...ks.map(k=>{const i=ORDER.indexOf(k),o=lowest(k,'',F$),b=E('button','rd');b.type='button';b.id='rd'+i;b.setAttribute('aria-label',o?`${k}, lowest ${usd(o[F$])} per round. Show listings`:`${k}, none in stock`);
+  const v=E('b','',o?usd(o[F$]):'—');if(o){v.dataset.source='offers';v.dataset.field=F$;v.dataset.where='id='+o.id}
   b.append(round(k),v,E('span','',k));
-  b.onclick=()=>{open.add(k);dash.draw('groups');document.getElementById('t'+i)?.closest('.r')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b})))});
+  b.onclick=()=>{open.add(k);if(gun&&gn!==gun){gun='';for(const e of document.querySelectorAll('#fGun'))e.value=''}dash.draw('groups');document.getElementById('t'+i)?.closest('.r')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b}));return box})))});
 // update status
 dash.draw('when',el=>{const t=v=>new Date(v).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
  el.textContent=S?(S.problem?S.problem+' Showing prices from ':'Prices updated ')+t(S.updated)+'. '+(Date.now()-Date.parse(S.updated)>1728e5?'These prices are more than two days old, so check the store page.':'Checked nightly around 12:00am Central.'):status==='error'?'The prices could not be loaded. Check your connection and reload.':'Loading prices…'});
@@ -332,24 +355,24 @@ dash.draw('saved',el=>{
  const R=S.data.map(s=>{const x=O.data.find(o=>o.url===s.url&&o.rounds===+s.rounds),ok=x&&x.checked==='live',d=ok?x.price-s.price:0,p=E('span');p.append(link(s.url,s.product));
   return[star({...s,rounds:+s.rounds}),s.ammo,p,s.store,usd(+s.price),ok?usd(x.price):'—',!ok?(x?'Not checked':'Not in the latest update'):Math.abs(d)<.005?'No change':E('span',d<0?'met':'',(d<0?'Down ':'Up ')+usd(Math.abs(d)))]});
  keep(el,()=>el.replaceChildren(simple([['Save'],['Ammunition'],['Listing'],['Store'],['When saved',1],['Now',1],['Change']],R)))});
-for(const f of document.querySelectorAll('#tForm'))f.addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),a=g('tAmmo').value,gr=a==='Rio RDL288'?'':g('tGrade').value,v=+g('tPrice').value;if(!(v>0))return;
- if(await write('targets','t'+ORDER.indexOf(a)+(gr?gr[0]:'A'),{ammo:a,grade:gr,target:v}))g('tPrice').value=''});
+for(const f of document.querySelectorAll('#tForm'))f.addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),a=g('tAmmo').value,gr=ONE[a]?'':g('tGrade').value,v=+g('tPrice').value;if(!(v>0))return;
+ if(await write('targets',mine('targets').find(t=>t.ammo===a&&(t.grade||'')===gr)?.id||'t-'+a.replace(/[^a-z0-9]/gi,'')+(gr?gr[0]:'A'),{ammo:a,grade:gr,target:v}))g('tPrice').value=''});
 // calculator
 dash.draw('calc',el=>{
  const O=dash.data('offers');if(O.status!=='ok'){el.replaceChildren(E('p','mut','—'));return}
- const g=i=>document.getElementById(i)?.value||'',a=g('cAmmo'),gr=g('cGrade'),n=Math.floor(+g('cRounds')),sh=Math.max(0,+g('cShip')||0),tx=Math.max(0,+g('cTax')||0);
+ const g=i=>document.getElementById(i)?.value||'',a=g('cAmmo'),gr=g('cGrade'),n=Math.floor(+g('cRounds')),own=g('cShipping').trim(),sh=Math.max(0,+own||0),tx=Math.max(0,+g('cTax')||0);
  if(!(n>0)){el.replaceChildren(E('p','mut','Enter the number of rounds you need.'));return}
- const L=live().filter(o=>o.ammo===a&&(!gr||a==='Rio RDL288'||o.grade===gr)).map(o=>{const k=Math.ceil(n/o.rounds),st=parseInt(String(o.stock).replace(/,/g,''));return{o,k,got:k*o.rounds,total:k*o.price*(1+tx/100)+sh,short:st>0&&!/\+/.test(o.stock)&&st<k}}).sort((x,y)=>x.short-y.short||x.total-y.total).slice(0,10);
+ const L=live().filter(o=>o.ammo===a&&(!gr||ONE[a]||o.grade===gr)).map(o=>{const k=Math.ceil(n/o.rounds),st=parseInt(String(o.stock).replace(/,/g,''));const q=own!==''?{cost:sh,exact:true}:shipping(o,k);return{o,k,q,got:k*o.rounds,total:k*o.price*(1+tx/100)+q.cost,short:st>0&&!/\+/.test(o.stock)&&st<k}}).sort((x,y)=>x.short-y.short||x.total-y.total).slice(0,10);
  if(!L.length){el.replaceChildren(E('p','mut','No in-stock listing for that grade.'));return}
- el.replaceChildren(simple([['Total',1],['Listing'],['Store'],['Packs',1],['Rounds you get',1],['Per round, all in',1],['Stock']],L.map(({o,k,got,total,short},i)=>{const p=E('span');p.append(link(o.url,o.product));return[E(i?'span':'strong','',usd(total)),p,o.store,`${k} × ${o.rounds.toLocaleString('en-US')}`,got.toLocaleString('en-US'),cents(total/got),short?'Only '+o.stock:o.stock]})))});
-const CF=['cAmmo','cGrade','cRounds','cShip','cTax'];
+ el.replaceChildren(simple([['Total',1],['Listing'],['Store'],['Packs',1],['Ammunition',1],['Shipping',1],['Rounds you get',1],['Per round, all in',1],['Stock']],L.map(({o,k,q,got,total,short},i)=>{const p=E('span');p.append(link(o.url,o.product));return[E(i?'span':'strong','',usd(total)),p,o.store,`${k} × ${o.rounds.toLocaleString('en-US')}`,usd(k*o.price),shipText(q),got.toLocaleString('en-US'),cents(total/got),short?'Only '+o.stock:o.stock]})))});
+const CF=['cAmmo','cGrade','cRounds','cShipping','cTax'];
 try{const s=JSON.parse(localStorage.getItem('ammo-calc')||'{}');for(const i of CF)if(s[i]!=null)for(const e of document.querySelectorAll('#'+i)){const w=e.value;e.value=s[i];if(e.value!==String(s[i]))e.value=w}}catch{}
 for(const i of CF)for(const e of document.querySelectorAll('#'+i))e.addEventListener('input',()=>{try{localStorage.setItem('ammo-calc',JSON.stringify(Object.fromEntries(CF.map(k=>[k,document.getElementById(k)?.value]))))}catch{}dash.draw('calc')});
 // history
 dash.calc('trend',{inputs:['history'],title:'Lowest price per round by day',description:'One row per day, ammunition and grade, from the nightly update.',
  fn:(history)=>history.flatMap(h=>(typeof h.lows==='string'?JSON.parse(h.lows):h.lows||[]).map(l=>({date:h.date,ammo:l.ammo,grade:l.grade,low:+l.low,store:l.store}))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)});
 const day=s=>new Date(s+'T00:00:00Z'),nice=s=>d3.utcFormat('%b %-d')(day(s)),hA=()=>document.querySelector('#hAmmo')?.value||ORDER[0];
-dash.draw('hlegend',el=>el.replaceChildren(...(hA()==='Rio RDL288'?['Dove load']:['Match grade','Range grade']).map(g=>{const s=E('span');s.append(key(g),g);return s})));
+dash.draw('hlegend',el=>el.replaceChildren(...(ONE[hA()]?[ONE[hA()]]:['Match grade','Range grade']).map(g=>{const s=E('span');s.append(key(g),g);return s})));
 dash.draw('hchart',el=>{
  const H=dash.data('trend');if(H.status!=='ok'){el.replaceChildren(E('p','mut',H.status==='error'?'The price history could not be loaded.':'—'));return}
  const R=H.data.filter(r=>r.ammo===hA());if(!R.length){el.replaceChildren(E('p','mut','No history for this ammunition yet.'));return}
