@@ -122,6 +122,11 @@
 .ap th{font-size:13px}.ap thead th{border-bottom:2px solid var(--od)}
 .ap tbody tr:hover{background:color-mix(in srgb,var(--yel) 16%,transparent)}
 .ap .pan tbody tr:first-child .n:nth-child(3){font-weight:700}
+.ap tr.ba{background:color-mix(in srgb,#3f9a45 17%,transparent);box-shadow:inset 4px 0 #3f9a45}
+.ap tr.ba td:first-child{padding-left:8px}.ap tr.ba .bl{display:block;font-size:12px;font-weight:600;color:var(--color-ok)}
+.ap .tag{display:inline-block!important;margin-top:3px;padding:1px 7px;border-radius:3px;background:var(--yel);color:#23260f!important;font-weight:700!important}
+.ap .lows{margin:20px 0 0;padding:14px 16px;border-radius:6px;background:var(--yel);color:#23260f}.ap .lows h2{margin:0 0 6px;font-size:22px}.ap .lows ul{margin:0;padding-left:20px;line-height:1.6}
+.ap .sw{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,#3f9a45 30%,transparent);box-shadow:inset 4px 0 #3f9a45}
 .ap .star{font-size:22px}.ap .star[aria-pressed=true]{color:#b07a00}
 .ap .notes{background:var(--od);color:var(--paper)}
 .ap .notes .w{padding-top:30px;padding-bottom:34px}.ap .notes h2{margin:0 0 14px;color:var(--yel)}
@@ -152,6 +157,7 @@
 <div class="shelf"><div class="w"><p data-draw="shelfnote"></p>
 <div id="lineup" class="line" data-draw="lineup" data-source="offers"></div></div></div>
 <div class="w">
+<div data-draw="lows"></div>
 <div class="ctl">
 <input id="q" class="in" type="search" placeholder="Search brand, store or load" aria-label="Search listings">
 <select id="fCost" class="dash-select" aria-label="Price shown"><option value="shipped">With shipping</option><option value="per_round">Before shipping</option></select>
@@ -174,6 +180,8 @@
 <p><strong>Match grade</strong> means the store calls it match or Gold Medal ammunition, or it uses the boat-tail hollow-point or open-tip match bullets made for target shooting. A few of these, such as some Prvi Partizan loads, are not sold under a "match" name.</p>
 <p><strong>Range grade</strong> means practice ammunition: full metal jacket and similar, plus Winchester's plain open-tip range loads. For .22 LR it also includes the usual bulk hollow points.</p>
 <p>Soft-point and other hunting or defense loads are left out. For .30-06 that is most of what stores carry. Each group shows the cheapest listings by brand and store, not everything on sale.</p>
+<p><strong>Below average</strong> listings are highlighted in green. Each one is compared with the average price per round of the in-stock listings of the same ammunition and grade on this board, when there are at least three. The average follows the "With shipping" choice.</p>
+<p><strong>Record low</strong> means today's lowest price, before shipping, is under every earlier day on record since January 1 of last year. This board's records start on December 21, 2026, and a type needs at least 7 earlier days before it can be marked.</p>
 <p>"7.62mm" can mean two rounds that are not interchangeable, so both are here: 7.62x39 (AK-type rifles) and 7.62x51 NATO.</p>
 <p>.308 Winchester and 7.62x51 NATO have nearly the same dimensions but are not identical, so they are listed separately. A listing that names both is under 7.62x51 NATO. Use what is marked on your rifle.</p>
 <p>"8mm" here is 8mm Mauser (8x57 JS), not 8mm Lebel. Surplus 8mm usually has corrosive primers; those listings say so, and the rifle needs cleaning right after use. .303 is .303 British, and 7.5x54 French is the MAS cartridge, not 7.5x55 Swiss.</p>
@@ -252,6 +260,9 @@ const shipping=(o,k)=>{const sum=o.price*k,n=o.rounds*k,est=Math.round(12+.45*n*
 const shipText=q=>q.cost===0?'Free':q.exact?'$'+q.cost.toFixed(2):'about $'+q.cost.toFixed(0);
 dash.calc('offers',{inputs:['listings'],title:'Price per round',description:'Listed price divided by rounds in the pack; shipped adds published or estimated shipping for one pack.',
  fn:(listings)=>listings.map(r=>{const o={...r,price:+r.price,rounds:+r.rounds},q=shipping(o,1),total=Math.round(100*(o.price+q.cost))/100;return{...o,per_round:Math.round(1e4*o.price/o.rounds)/1e4,ship:q.cost,ship_exact:q.exact,total,shipped:Math.round(1e4*total/o.rounds)/1e4}})});
+dash.calc('trend',{inputs:['history'],title:'Lowest price per round by day',description:'One row per day, ammunition and grade, from the nightly update.',
+ fn:(history)=>history.flatMap(h=>(typeof h.lows==='string'?JSON.parse(h.lows):h.lows||[]).map(l=>({date:h.date,ammo:l.ammo,grade:l.grade,low:+l.low,store:l.store}))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)});
+const day=s=>new Date(s+'T00:00:00Z');
 const usd=v=>'$'+v.toFixed(2),safe=u=>/^https:\/\//.test(u)?u:null;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(u,x)=>{const a=E('a','',x);if(safe(u)){a.href=u;a.target='_blank';a.rel='noopener'}return a};
@@ -265,7 +276,7 @@ dash.draw('brands',el=>{
  const O=dash.data('offers');if(O.status!=='ok')return;
  el.replaceChildren(new Option('All brands',''),...[...new Set(O.data.map(o=>o.brand))].sort().map(b=>new Option(b)));
  el.value=brand;el.onchange=()=>{brand=el.value;dash.draw('groups')}});
-dash.draw('legend',el=>el.replaceChildren(...[['Match grade','Match grade'],['Range grade','Range grade (and shotgun loads)']].map(([g,t])=>{const s=E('span');s.append(key(g),t);return s}),E('span','mut','Each mark is one listing; the larger one is the lowest. Open a weapon type, then an ammunition type, to see its listings.')));
+dash.draw('legend',el=>el.replaceChildren(...[['Match grade','Match grade'],['Range grade','Range grade (and shotgun loads)']].map(([g,t])=>{const s=E('span');s.append(key(g),t);return s}),(()=>{const s=E('span');s.append(E('i','sw'),'Below the average for its type and grade');return s})(),E('span','mut','Each mark is one listing; the larger one is the lowest. Open a weapon type, then an ammunition type, to see its listings.')));
 const lkey=o=>{let a=5381,b=52711;for(const c of o.url+'|'+o.rounds){const n=c.charCodeAt(0);a=(a*33^n)>>>0;b=(b*31+n)>>>0}return 's'+a.toString(36)+b.toString(36)};
 const mine=id=>{const S=dash.data(id);return S.status==='ok'?S.data:[]};
 const write=async(sub,id,row)=>{let bad=false;try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const d=db.doc(`data/users/${await user.id()}/ammo/${sub}/${id}`);await(row?d.set(row):d.delete())}catch{bad=true}
@@ -273,14 +284,20 @@ const write=async(sub,id,row)=>{let bad=false;try{const[db,user]=await Promise.a
 const star=o=>{const k=lkey(o),on=mine('saved').some(s=>s.id===k),b=E('button','star',on?'★':'☆');b.type='button';b.id='st-'+k;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Remove from saved: ':'Save: ')+o.product);
  b.onclick=()=>write('saved',k,on?null:{url:o.url,rounds:o.rounds,ammo:o.ammo,grade:o.grade,brand:o.brand,product:o.product,store:o.store,price:o.price,saved_on:o.read_on||''});return b};
 const keep=(el,fn)=>{const a=document.activeElement,i=el.contains(a)?a.id:'';fn();if(i)document.getElementById(i)?.focus({preventScroll:true})};
+// average of the live listings of the same type and grade; needs three to mean anything
+const avgs=()=>{const m={};for(const o of live())(m[o.ammo+'|'+o.grade]??=[]).push(o[F$]);for(const k in m)m[k]=m[k].length>2?d3.mean(m[k]):0;return m};
+const under=(o,M)=>{const a=M[o.ammo+'|'+o.grade];return o.checked==='live'&&a&&o[F$]<a-.0005?Math.max(1,Math.round(100*(1-o[F$]/a))):0};
+// record lows: the latest day against every earlier day since January 1 of last year, at least 7 of them; prices before shipping
+const newLows=()=>{const H=dash.data('trend');if(H.status!=='ok'||!H.data.length)return[];const T=H.data.at(-1).date,S=(+T.slice(0,4)-1)+'-01-01';
+ return H.data.filter(r=>r.date===T).flatMap(r=>{const P=H.data.filter(q=>q.ammo===r.ammo&&q.grade===r.grade&&q.date>=S&&q.date<T),was=d3.min(P,q=>q.low);return P.length>=7&&r.low<was-.0005?[{...r,was,since:P[0].date}]:[]})};
 const lowest=(ammo,grade,f='per_round')=>live().filter(o=>o.ammo===ammo&&(!grade||o.grade===grade)).sort((a,b)=>a[f]-b[f])[0];
 const cents=v=>v<1?'$'+v.toFixed(3):usd(v);
 const simple=(heads,rows)=>{const w=E('div','scroll'),t=E('table','sm'),h=E('tr'),b=E('tbody'),q=E('thead');for(const[n,r]of heads)h.append(E('th',r?'n':'',n));q.append(h);for(const R of rows){const r=E('tr');R.forEach((c,i)=>{const d=E('td',heads[i][1]?'n':'');d.append(c);r.append(d)});b.append(r)}t.append(q,b);w.append(t);return w};
-const table=L=>{const w=E('div','scroll'),t=E('table'),h=E('tr'),b=E('tbody');t.dataset.source='offers';t.dataset.rowKey='id';
+const table=(L,M)=>{const w=E('div','scroll'),t=E('table'),h=E('tr'),b=E('tbody');t.dataset.source='offers';t.dataset.rowKey='id';
  for(const[f,n,r]of COLS){const pr=f==='per_round',c=E('th',r?'n':'',pr&&F$==='shipped'?'Per round, shipped':n);if(f)c.dataset.field=pr?F$:f;h.append(c)}
- for(const o of L){const r=E('tr'),p=E('td');r.dataset.key=o.id;p.append(link(o.url,o.product));
+ for(const o of L){const u=under(o,M),r=E('tr',u?'ba':''),p=E('td');r.dataset.key=o.id;p.append(link(o.url,o.product));
   const st=E('td');st.append(star(o));
-  r.append(st,E('td','nw',o.brand),E('td','n',cents(o[F$])),p,E('td','',o.store),E('td','n',o.rounds.toLocaleString('en-US')),E('td','n',usd(o.price)),E('td','n',shipText({cost:o.ship,exact:o.ship_exact})),E('td','n',usd(o.total)),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
+  r.append(st,E('td','nw',o.brand),(()=>{const c=E('td','n',cents(o[F$]));if(u)c.append(E('small','bl',u+'% below average'));return c})(),p,E('td','',o.store),E('td','n',o.rounds.toLocaleString('en-US')),E('td','n',usd(o.price)),E('td','n',shipText({cost:o.ship,exact:o.ship_exact})),E('td','n',usd(o.total)),E('td','nw',o.checked==='live'?o.stock:'Not checked'),E('td','',o.note));b.append(r)}
  const q=E('thead');q.append(h);t.append(q,b);w.append(t);return w};
 dash.draw('groups',el=>{
  const O=dash.data('offers');
@@ -288,7 +305,7 @@ dash.draw('groups',el=>{
  const l=document.querySelector('#fLive')?.value??'live',Q=(document.querySelector('#q')?.value||'').toLowerCase().split(/\s+/).filter(Boolean),T=mine('targets');
  const A=O.data.filter(o=>(!brand||o.brand===brand)&&(!l||o.checked===l)&&Q.every(w=>`${o.ammo} ${o.brand} ${o.product} ${o.store} ${o.grade}`.toLowerCase().includes(w))).sort((a,b)=>a[F$]-b[F$]);
  const top=Math.ceil(Math.max(...O.data.map(o=>o[F$]))*4)/4,max=Math.min(3,top),pc=v=>Math.min(v,max)/max*100+'%';
- const tip=E('div','tip');tip.hidden=true;const out=[];let head='',sec,names;
+ const M=avgs(),N=newLows();const tip=E('div','tip');tip.hidden=true;const out=[];let head='',sec,names;
  ORDER.forEach((k,i)=>{
   const G0=GUNS.find(g=>g[1].includes(k))[0];
   const L=A.filter(o=>o.ammo===k);if(!L.length)return;
@@ -299,6 +316,7 @@ dash.draw('groups',el=>{
   const b=L.find(o=>o.checked==='live')||L[0],r=E('div','r'),s=E('div','st'),z=E('div','best'),t=E('button','tg'),nm=E('span'),p=E('div','pan');
   p.id='g'+i;t.id='t'+i;t.type='button';t.setAttribute('aria-controls',p.id);
   nm.append(E('b','',k),E('small','',L.length+(L.length===1?' listing':' listings')));t.append(nm);
+  const nb=L.filter(o=>under(o,M)).length;if(nb)nm.append(E('small','',nb+' below average'));if(N.some(x=>x.ammo===k))nm.append(E('small','tag','Record low'));
   if(T.some(t=>{const x=t.ammo===k&&lowest(k,t.grade);return x&&x.per_round<=t.target}))nm.append(E('small','met','Target met'));
   const set=(v,q)=>{if(!q)v?open.add(k):open.delete(k);p.hidden=!v;t.setAttribute('aria-expanded',v)};set(Q.length?true:open.has(k),1);p._set=set;
   r.onclick=e=>{if(!e.target.closest('a'))set(p.hidden)};
@@ -315,12 +333,15 @@ dash.draw('groups',el=>{
   z.append(v,link(b.url,b.brand+' at '+b.store));r.append(t,s,z);
   for(const g of GRADES){const G=L.filter(o=>o.grade===g);
    if(!G.length){if(g==='Match grade'&&!ONE[k]&&!brand){const h=E('h3');h.append(key(g),g);p.append(h,E('p','mut','No match-grade listing was in stock at the stores checked.'))}continue}
-   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round`));p.append(h,table(G))}
+   const h=E('h3');h.append(key(g),g,E('span','',`${G.length} ${G.length===1?'listing':'listings'}, from ${usd(G[0][F$])} per round${M[k+'|'+g]?', average '+usd(M[k+'|'+g]):''}`));p.append(h,table(G,M))}
   sec.append(r,p)});
  if(!out.length)out.push(E('p','mut','No listing matches. Clear the search or brand, or choose "Include unchecked prices" to see older ones.'));
  for(const q of out.filter(x=>x.matches('.sec'))){const ax=E('div','r ax'),as=E('span','st');for(let t=0;t<=max+.01;t+=.5){const x=E('span','',usd(t)+(t===max&&top>max?'+':''));x.style.left=pc(t);as.append(x)}
   ax.append(E('span','nm'),as,E('span','best'));q.prepend(ax)}
  keep(el,()=>el.replaceChildren(...out,tip))});
+dash.draw('lows',el=>{const N=newLows();if(!N.length){el.replaceChildren();return}const b=E('div','lows'),u=E('ul');
+ for(const r of N.sort((a,b)=>a.low/a.was-b.low/b.was))u.append(E('li','',`${r.ammo}${ONE[r.ammo]?'':', '+r.grade.toLowerCase()}: ${cents(r.low)} per round at ${r.store}, was ${cents(r.was)}`));
+ b.append(E('h2','','Record lows today'),u,E('div','',`Lowest price before shipping since ${d3.utcFormat('%B %-d, %Y')(day(d3.min(N,r=>r.since)))}.`));el.replaceChildren(b)});
 const all=v=>{open.clear();if(v)for(const k of [...GUNS.map(g=>g[0]),...ORDER])open.add(k);dash.draw('groups')};
 for(const e of document.querySelectorAll('#openAll'))e.addEventListener('click',()=>all(true));
 for(const e of document.querySelectorAll('#closeAll'))e.addEventListener('click',()=>all(false));
@@ -378,9 +399,7 @@ const CF=['cAmmo','cGrade','cRounds','cShipping','cTax'];
 try{const s=JSON.parse(localStorage.getItem('ammo-calc')||'{}');for(const i of CF)if(s[i]!=null)for(const e of document.querySelectorAll('#'+i)){const w=e.value;e.value=s[i];if(e.value!==String(s[i]))e.value=w}}catch{}
 for(const i of CF)for(const e of document.querySelectorAll('#'+i))e.addEventListener('input',()=>{try{localStorage.setItem('ammo-calc',JSON.stringify(Object.fromEntries(CF.map(k=>[k,document.getElementById(k)?.value]))))}catch{}dash.draw('calc')});
 // history
-dash.calc('trend',{inputs:['history'],title:'Lowest price per round by day',description:'One row per day, ammunition and grade, from the nightly update.',
- fn:(history)=>history.flatMap(h=>(typeof h.lows==='string'?JSON.parse(h.lows):h.lows||[]).map(l=>({date:h.date,ammo:l.ammo,grade:l.grade,low:+l.low,store:l.store}))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)});
-const day=s=>new Date(s+'T00:00:00Z'),nice=s=>d3.utcFormat('%b %-d')(day(s)),hA=()=>document.querySelector('#hAmmo')?.value||ORDER[0];
+const nice=s=>d3.utcFormat('%b %-d')(day(s)),hA=()=>document.querySelector('#hAmmo')?.value||ORDER[0];
 dash.draw('hlegend',el=>el.replaceChildren(...(ONE[hA()]?[ONE[hA()]]:['Match grade','Range grade']).map(g=>{const s=E('span');s.append(key(g),g);return s})));
 dash.draw('hchart',el=>{
  const H=dash.data('trend');if(H.status!=='ok'){el.replaceChildren(E('p','mut',H.status==='error'?'The price history could not be loaded.':'—'));return}
